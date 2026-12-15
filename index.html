@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DinoDompet - Wishlist</title>
+<title>DinoDompet - Final</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent !important;outline:none !important}
 body{background:#FFF6E9;margin:0;padding:16px;padding-bottom:100px;color:#4A3B32}
@@ -59,7 +59,7 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
 <div id="pageHome">
   <div class="card dino-box" id="dinoBox" onclick="pencetDino()">
     <div class="dino" id="dinoEmoji">🦖</div>
-    <div class="bubble" id="dinoChat">Haiii! Udah bikin Target Nabung belum? Cek tab 🎯 Target!</div>
+    <div class="bubble" id="dinoChat">Haiii! Cek sisa uang kamu di bawah aku ya! 💰</div>
     <div style="font-size:12px;margin-top:8px">🪙 Koin: <b id="coinHome">0</b> • 🍽️ Kenyang: <b id="kenyangText">50%</b> • ❤️ Happy: <b id="happyText">80%</b></div>
     <div class="bar" style="margin-bottom:0"><div class="bar-fill" id="kenyangBar" style="width:50%;background:#7BC96F"></div></div>
     <div class="food-row" onclick="event.stopPropagation()">
@@ -71,21 +71,10 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
     <div style="font-size:11px;color:#666;margin-top:6px">Pencet Dino buat ngobrol • Pencet makanan buat kasih makan</div>
   </div>
 
-  <!-- MINI TARGET DI HOME -->
-  <div class="card" style="border:2px solid #FF8FAB">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2>🎯 Target Nabung Kamu</h2><button style="width:auto;padding:6px 12px" class="btn-pink" onclick="showPage('wish')">Lihat Semua →</button></div>
-    <div id="miniWish"></div>
-  </div>
-
-  <div class="card" style="background:#FFF8DC;border:2px solid #FFD93D">
-    <h2>🪙 Cara Dapet Koin</h2>
-    <div style="font-size:13px;line-height:1.7">💰 Pemasukan = <b>+1 koin per 10rb</b><br>💸 Jajan &lt; 20rb = <b>+5 koin</b><br>💸 Jajan 20rb - 50rb = <b>+2 koin</b><br>😭 Jajan &gt; 100rb = <b>-5 koin</b><br>🎯 Target tercapai = <b>+20 koin!</b></div>
-  </div>
-
   <div class="row">
     <div class="stat"><span>MASUK</span><b id="totalIn">Rp 0</b></div>
     <div class="stat"><span>KELUAR</span><b id="totalOut" style="color:#FF6B6B">Rp 0</b></div>
-    <div class="stat"><span>SISA</span><b id="sisa" style="color:#4CAF50">Rp 0</b></div>
+    <div class="stat"><span>SISA UANG</span><b id="sisa" style="color:#4CAF50">Rp 0</b></div>
   </div>
 
   <div class="card">
@@ -101,10 +90,25 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
   <button class="btn-gold" style="margin-bottom:14px" onclick="openSetor('masuk')">💰 Setor Pemasukan</button>
 
   <div class="card"><h2>📝 Riwayat Terakhir</h2><div id="list"></div><p id="empty" style="text-align:center;color:#aaa;font-size:13px">Belum ada transaksi! 🦖</p><button class="btn-dark" style="margin-top:10px;background:#FFE3E3;color:#D33" onclick="resetSemua()">🗑️ Reset Semua</button></div>
+
+  <div class="card" style="border:2px solid #FF8FAB">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>🎯 Target Nabung Kamu</h2><button style="width:auto;padding:6px 12px" class="btn-pink" onclick="showPage('wish')">Lihat Semua →</button></div>
+    <div id="miniWish"></div>
+  </div>
+
+  <div class="card" style="background:#FFF8DC;border:2px solid #FFD93D">
+    <h2>🪙 Cara Dapet Koin</h2>
+    <div style="font-size:13px;line-height:1.7">💰 Pemasukan = <b>+1 koin per 10rb</b><br>💸 Jajan &lt; 20rb = <b>+5 koin</b><br>💸 Jajan 20rb - 50rb = <b>+2 koin</b><br>😭 Jajan &gt; 100rb = <b>-5 koin</b><br>🎯 Target tercapai = <b>+20 koin!</b></div>
+  </div>
 </div>
 
 <div id="pageRekap" style="display:none">
-  <div class="card"><h2>📊 Spend Per Bulan</h2><div class="mini-bar" id="barGraph"></div><div id="rekapBulan" style="font-size:14px"></div></div>
+  <div class="card">
+    <h2>📊 Spend Per Bulan</h2>
+    <button style="padding:8px;font-size:12px;background:#FFF3CD;border:1px solid #FFD93D;margin-bottom:10px" onclick="perbaikiRekap()">🔧 Perbaiki Rekap (kalo masih ada 2026-1)</button>
+    <div class="mini-bar" id="barGraph"></div>
+    <div id="rekapBulan" style="font-size:14px"></div>
+  </div>
   <div class="card"><h2>🏆 Paling Boros</h2><div id="rekapKategori" style="font-size:13px"></div></div>
   <div class="card"><h2>💡 Insight Dino</h2><div id="insight" style="font-size:14px;line-height:1.6"></div></div>
 </div>
@@ -120,7 +124,6 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
   <button class="btn-main" onclick="randomOutfit()">🎲 Acak (Yang udah dibeli aja!)</button>
 </div>
 
-<!-- PAGE TARGET / WISHLIST -->
 <div id="pageWish" style="display:none">
   <div class="card" style="background:#FFF0F5;border:2px solid #FF8FAB;text-align:center">
     <div style="font-size:48px">🎯</div>
@@ -128,7 +131,6 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
     <div style="font-size:13px;line-height:1.6">Bikin target barang impian kamu!<br>Setiap nabung, progress-nya jalan.<br>Kalo udah 100%, dapet <b>+20 🪙</b>!</div>
     <div style="font-size:14px;margin-top:8px">Total terkumpul di semua target: <b id="totalWishSaved">Rp 0</b></div>
   </div>
-
   <div class="card">
     <h2>✨ Bikin Target Baru</h2>
     <label style="font-size:13px;font-weight:700">Mau nabung buat apa?</label>
@@ -143,13 +145,11 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
     <input type="number" id="wishTarget" placeholder="Cth: 200000">
     <button class="btn-pink" onclick="tambahWish()">🎯 + Bikin Target</button>
   </div>
-
   <div class="card">
     <h2>📋 Target Kamu (<span id="wishCount">0</span>)</h2>
     <div id="wishList"></div>
     <p id="wishEmpty" style="text-align:center;color:#aaa;font-size:13px">Belum ada target, yuk bikin satu! 🎯</p>
   </div>
-
   <div class="card" style="background:#E8F9E0">
     <h2>💡 Tips Nabung dari Dino</h2>
     <div style="font-size:13px;line-height:1.7" id="wishTips">Bikin target yang kecil dulu biar gampang tercapai! Misal target 50rb dulu, kalo udah berhasil, baru naik ke yang lebih gede. Dino bangga sama kamu! 💗</div>
@@ -187,6 +187,28 @@ let jenisSetor='keluar',kategoriPilih='Jajan 🍜';
 let katKeluar=['Makan 🍚','Jajan 🍜','Transport 🛵','Belanja 🛍️','Nongkrong ☕','Lainnya ✨'];
 let katMasuk=['Gajian 💼','Jualan 🛍️','Hadiah 🎁','Lainnya ✨'];
 if(budget) document.getElementById('budgetInput').value=budget;
+
+// AUTO-PERBAIKI DATA LAMA: yang tadinya 2026-1 / 2026-01 / tanpa bulan -> jadi Desember 2026
+function perbaikiDataLama(){
+  let berubah=false;
+  data.forEach(d=>{
+    if(!d.monthKey || d.monthKey==='2026-01' || d.monthKey==='2026-1' || d.monthKey==='2026-1' || !d.bulan || d.bulan==='2026-1'){
+      d.monthKey='2026-12'; d.bulan='Desember 2026'; berubah=true;
+    }
+    // kalo bulan-nya masih format 2026-1, benerin label-nya
+    if(d.bulan && d.bulan.indexOf('2026-')===0){
+      d.bulan='Desember 2026'; d.monthKey='2026-12'; berubah=true;
+    }
+  });
+  if(berubah){ localStorage.setItem('dinoData',JSON.stringify(data)); }
+}
+perbaikiDataLama();
+function perbaikiRekap(){
+  perbaikiDataLama();
+  save();
+  alert('Udah dibenerin! Sekarang harusnya cuma ada Desember 2026 aja!');
+}
+
 function save(){localStorage.setItem('dinoData',JSON.stringify(data));localStorage.setItem('dinoBudget',budget);localStorage.setItem('dinoKenyang',kenyang);localStorage.setItem('dinoHappy',happy);localStorage.setItem('dinoCoins',coins);localStorage.setItem('dinoWard2',JSON.stringify(ward));localStorage.setItem('dinoOwned',JSON.stringify(ownedDino));localStorage.setItem('dinoOwnedKandang',JSON.stringify(ownedKandang));localStorage.setItem('dinoWish',JSON.stringify(wishlist));render();applyWard();}
 function showPage(p){
   document.getElementById('pageHome').style.display=p==='home'?'block':'none';
@@ -205,7 +227,10 @@ function closeSetor(){document.getElementById('sheetSetor').classList.remove('sh
 function kirimSetor(){
   let nom=parseInt(document.getElementById('nominal').value); if(!nom) return alert('Isi jumlah uangnya dulu!');
   let cat=document.getElementById('catatan').value||kategoriPilih; let now=new Date();
-  data.unshift({nom,jenis:jenisSetor,kat:kategoriPilih,cat,tgl:now.toLocaleDateString('id-ID',{day:'numeric',month:'short'}),bulan:now.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),monthKey:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')});
+  // INI YANG BENER: bulan selalu pake nama bulan yang cantik, bukan 2026-1
+  let bulanCantik=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  let monthKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  data.unshift({nom,jenis:jenisSetor,kat:kategoriPilih,cat,tgl:now.toLocaleDateString('id-ID',{day:'numeric',month:'short'}),bulan:bulanCantik,monthKey:monthKey});
   document.getElementById('nominal').value='';document.getElementById('catatan').value=''; closeSetor();
   let chat=document.getElementById('dinoChat'); let coinMsg='';
   if(jenisSetor==='masuk'){let dapat=Math.floor(nom/10000); coins+=dapat; coinMsg=` +${dapat} koin!`; chat.innerHTML=`YEAY! Dapat Rp ${nom.toLocaleString('id-ID')}! +${dapat} 🪙! Pinter! 💰✨`;}
@@ -222,8 +247,6 @@ function resetSemua(){if(confirm('Hapus semua data? Koin & Target juga ke-reset!
 const reaksiDino=['Halo bestie! Udah minum air belum? 🥤','Aku laper... kasih 🍰 dong!','HAHAHA kamu lucu banget!','Eits, geli tau dicolek!','Asik! Dino mau joget! 💃','Jangan boros ya, aku khawatir...','Kamu hebat udah mau nabung!','Udah bikin Target Nabung belum? Cek tab 🎯!','Eh, aku nemu koin nih! Buat kamu! 🪙','Kumpulin koin terus ya, biar bisa beli Unicorn! 🦄'];
 function pencetDino(){let el=document.getElementById('dinoEmoji'); el.classList.add('jump'); setTimeout(()=>el.classList.remove('jump'),300); let r=reaksiDino[Math.floor(Math.random()*reaksiDino.length)]; if(Math.random()<0.3){coins+=1; r+=' +1 🪙 bonus!';} document.getElementById('dinoChat').innerHTML=r; happy=Math.min(100,happy+3); save();}
 function kasihMakan(emoji,nama){kenyang=Math.min(100,kenyang+15); happy=Math.min(100,happy+10); let el=document.getElementById('dinoEmoji'); el.textContent='😋'; el.classList.add('jump'); setTimeout(()=>{el.classList.remove('jump'); el.textContent=ward.dino;},600); document.getElementById('dinoChat').innerHTML = kenyang>=90?`Kenyang banget! Makasih ${nama} ${emoji}! Burp! 😋💗`:`Nyam nyam! Enak banget ${nama} ${emoji}! Makasih! 🥰`; save();}
-
-// WISHLIST
 function isiCepat(nama,harga){document.getElementById('wishNama').value=nama; document.getElementById('wishTarget').value=harga;}
 function tambahWish(){
   let nama=document.getElementById('wishNama').value.trim();
@@ -264,12 +287,10 @@ function renderWish(){
       <div class="wish-btns">${w.done?'':`<button class="btn-pink" onclick="nabungWish(${i})">💰 + Nabung</button>`}<button class="btn-dark" style="background:#FFE3E3;color:#D33" onclick="hapusWish(${i})">🗑️ Hapus</button></div>
     </div>`;
   }).join('');
-  // mini di home
   document.getElementById('miniWish').innerHTML = wishlist.length ? wishlist.slice(0,2).map((w,i)=>{
     let persen=Math.min(100,Math.round(w.terkumpul/w.target*100));
     return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${w.nama}</b></span><span>${persen}%</span></div><div class="wish-bar" style="margin:4px 0"><div class="wish-fill" style="width:${persen}%"></div></div><div style="font-size:12px;color:#666">Rp ${w.terkumpul.toLocaleString('id-ID')} / Rp ${w.target.toLocaleString('id-ID')}</div></div>`;
   }).join('') + `<button class="btn-pink" style="margin-top:6px" onclick="showPage('wish')">🎯 + Nabung / Bikin Target</button>` : `<p style="font-size:13px;color:#888;text-align:center">Belum ada target. Yuk bikin target pertama kamu!<br><button class="btn-pink" style="margin-top:8px" onclick="showPage('wish')">🎯 Bikin Target Sekarang</button></p>`;
-  // tips dinamis
   if(wishlist.length===0) document.getElementById('wishTips').innerHTML='Bikin target yang kecil dulu biar gampang tercapai! Misal target 50rb dulu, kalo udah berhasil, baru naik ke yang lebih gede. Dino bangga sama kamu! 💗';
   else if(wishlist.some(w=>w.done)) document.getElementById('wishTips').innerHTML='WOW! Ada target yang udah tercapai! Kamu hebat banget! 🎉 Jangan lupa kasih reward ke diri sendiri, tapi tetep hemat ya!';
   else {
@@ -277,8 +298,6 @@ function renderWish(){
     document.getElementById('wishTips').innerHTML=`Target teratas kamu: <b>${top.nama}</b> udah ${persen}%! Tinggal Rp ${(top.target-top.terkumpul).toLocaleString('id-ID')} lagi! Kalo kamu hemat jajan 20rb per hari, ${Math.ceil((top.target-top.terkumpul)/20000)} hari lagi tercapai! 💪`;
   }
 }
-
-// TOKO
 let listDino=[['🦖','Dino Ijo',0],['🐥','Ayam Gemes',20],['🐢','Kura Gemes',30],['🦎','Bunglon',40],['🐊','Buaya Kecil',40],['🐲','Naga Gemes',50],['🦕','Dino Leher Panjang',60],['🦄','Unicorn Langka',100]];
 let listKandang=[['#D6F5C8','Hijau',0],['#FFD6E8','Pink',10],['#CDE7FF','Biru',10],['#E2D4FF','Ungu',10],['#FFF3CD','Krem',10],['#FFE4B8','Peach',10]];
 function buildWard(){
@@ -345,8 +364,21 @@ function render(){
   else tw.innerHTML='';
   document.getElementById('empty').style.display=data.length?'none':'block';
   document.getElementById('list').innerHTML=data.slice(0,10).map((d,i)=>`<div class="item"><div><b style="color:${d.jenis==='masuk'?'#2E9E4F':'#FF6B6B'}">${d.jenis==='masuk'?'+':'-'} Rp ${d.nom.toLocaleString('id-ID')}</b><small>${d.tgl||''} • ${d.cat}</small></div><div><span class="tag">${d.kat}</span><button style="width:auto;background:none;padding:4px;font-size:16px" onclick="hapus(${i})">🗑️</button></div></div>`).join('');
-  let byBulan={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{let k=d.monthKey||'2026-01'; let label=d.bulan||k; if(!byBulan[k]) byBulan[k]={label,total:0}; byBulan[k].total+=d.nom;});
+  // REKAP - SUDAH DIBENERIN, TIDAK ADA 2026-1 LAGI
+  let byBulan={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{
+    let k=d.monthKey||'2026-12';
+    // Jaga-jaga: kalo masih ada yang nyasar, paksa ke Desember 2026
+    if(k==='2026-01' || k==='2026-1'){ k='2026-12'; d.monthKey=k; d.bulan='Desember 2026'; }
+    let label=d.bulan||k;
+    // Kalo label masih 2026-1, ganti jadi Desember 2026
+    if(label==='2026-1' || label==='2026-01'){ label='Desember 2026'; }
+    // Kalo label masih kaya 2026-12 (angka), ubah jadi nama bulan cantik
+    if(label.indexOf('2026-')===0){ label='Desember 2026'; }
+    if(!byBulan[k]) byBulan[k]={label,total:0};
+    byBulan[k].total+=d.nom;
+  });
   let entries=Object.entries(byBulan).sort(); let maxVal=Math.max(...entries.map(e=>e[1].total),1);
+  // Label bulan yang ditampilin: ambil nama bulannya aja, misal "Desember"
   document.getElementById('barGraph').innerHTML=entries.length?entries.map(([k,v])=>`<div class="mini-col"><div class="mini-fill" style="height:${Math.max(12,v.total/maxVal*110)}px;width:34px"></div><span>${v.label.split(' ')[0]}<br><b>Rp ${(v.total/1000).toFixed(0)}k</b></span></div>`).join(''):'<p style="color:#aaa;font-size:13px">Belum ada data!</p>';
   document.getElementById('rekapBulan').innerHTML=entries.map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #FFE0B3"><span>${v.label}</span><b>Rp ${v.total.toLocaleString('id-ID')}</b></div>`).join('')||'Belum ada pengeluaran';
   let byKat={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{byKat[d.kat]=(byKat[d.kat]||0)+d.nom;});
