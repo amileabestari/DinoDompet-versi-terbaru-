@@ -2,60 +2,65 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DinoDompet - Wardrobe</title>
+<title>DinoDompet - Wishlist</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:rgba(0,0,0,0) !important;-webkit-tap-highlight-color:transparent !important;-webkit-touch-callout:none !important;outline:none !important}
-html{-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent !important;outline:none !important}
 body{background:#FFF6E9;margin:0;padding:16px;padding-bottom:100px;color:#4A3B32}
 .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);margin-bottom:14px}
 h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .top button{width:auto;padding:8px 12px;background:#4A3B32;color:#fff;border:none;border-radius:20px;font-size:13px}
-.dino-box{text-align:center;background:#D6F5C8;border-radius:24px;padding:16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.dino-wrap{position:relative;display:inline-block;line-height:1}
-.dino{font-size:86px;transition:transform .2s;display:inline-block;user-select:none}
+.coin-badge{background:#FFF3CD;border:2px solid #FFD93D;border-radius:20px;padding:6px 12px;font-weight:800;font-size:14px}
+.dino-box{text-align:center;background:#D6F5C8;border-radius:24px;padding:16px;cursor:pointer;user-select:none;touch-action:manipulation}
+.dino{font-size:86px;display:inline-block;transition:transform .2s}
 .dino.jump{transform:translateY(-18px) rotate(-8deg) scale(1.15)}
-.aksesori{position:absolute;font-size:34px;top:-18px;left:50%;transform:translateX(-50%);pointer-events:none}
 .bubble{background:#fff;border-radius:16px;padding:12px;margin-top:8px;font-size:14px;line-height:1.5;border:2px solid #B7E89A;min-height:44px}
 .row{display:flex;gap:10px}.stat{flex:1;background:#FFF0D6;border-radius:16px;padding:12px;text-align:center}.stat b{font-size:16px;display:block}.stat span{font-size:11px;opacity:.7}
 input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #FFD9A0;margin-bottom:10px;font-size:14px;background:#FFFBF2}
 button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}
-.btn-main{background:#7BC96F;color:#fff}.btn-gold{background:#FFB84D;color:#fff}.btn-dark{background:#4A3B32;color:#fff}
+.btn-main{background:#7BC96F;color:#fff}.btn-gold{background:#FFB84D;color:#fff}.btn-dark{background:#4A3B32;color:#fff}.btn-pink{background:#FF8FAB;color:#fff}
 .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #FFE0B3;font-size:14px}.item small{color:#999;display:block}
 .bar{height:12px;background:#FFE8C2;border-radius:10px;overflow:hidden;margin:6px 0 12px}.bar-fill{height:100%;background:#FF8A7A;transition:width .5s}
 .tag{font-size:11px;background:#E8F9E0;padding:3px 8px;border-radius:20px}
 .nav{display:flex;gap:8px;margin-bottom:14px}.nav button{flex:1;background:#fff;border:2px solid #FFD9A0;padding:11px 4px;font-size:13px}.nav button.active{background:#4A3B32;color:#fff;border-color:#4A3B32}
 .cat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}.cat-grid button{background:#FFF6E9;border:2px solid #FFD9A0;padding:12px 4px;font-size:13px}.cat-grid button.sel{background:#7BC96F;color:#fff;border-color:#7BC96F}
 .food-row{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.food-btn{width:56px;height:56px;font-size:26px;background:#fff;border:2px solid #FFD9A0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation}
+.food-btn{width:56px;height:56px;font-size:26px;background:#fff;border:2px solid #FFD9A0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .food-btn:active{transform:scale(.9);background:#FFF0D6}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:99}.overlay.show{display:flex}
 .sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.modal.show{display:flex}.modal-box{background:#fff;border-radius:24px;padding:22px;width:100%;max-width:400px;text-align:center}
 .mini-bar{display:flex;align-items:end;gap:12px;height:140px;border-bottom:2px solid #eee;padding:0 4px;margin:14px 0}.mini-col{flex:1;text-align:center}.mini-fill{background:#FF8A7A;border-radius:8px 8px 0 0;margin:0 auto;min-height:8px}.mini-col span{font-size:11px;display:block;margin-top:6px}
-.ward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.ward-item{background:#FFF6E9;border:2px solid #FFD9A0;border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;user-select:none;touch-action:manipulation}
-.ward-item.sel{border-color:#7BC96F;background:#E8F9E0;transform:scale(1.05)}
-.ward-item span{font-size:28px;display:block}.ward-item small{font-size:11px}
+.ward-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.ward-item{background:#FFF6E9;border:2px solid #FFD9A0;border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;touch-action:manipulation}
+.ward-item.sel{border-color:#7BC96F;background:#E8F9E0;transform:scale(1.03)}
+.ward-item span{font-size:32px;display:block}.ward-item small{font-size:12px}
 .color-dot{width:34px;height:34px;border-radius:50%;margin:0 auto;border:3px solid #fff;box-shadow:0 0 0 2px #FFD9A0}
 .preview-box{text-align:center;border-radius:20px;padding:16px;margin-bottom:14px}
+.price{font-size:11px;background:#FFF3CD;border:1px solid #FFD93D;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:4px;font-weight:700}
+.price.owned{background:#E8F9E0;border-color:#7BC96F}.price.now{background:#4A3B32;color:#fff;border-color:#4A3B32}
+.wish-card{background:#FFF6E9;border:2px solid #FFD9A0;border-radius:18px;padding:12px;margin-bottom:10px}
+.wish-card.done{background:#E8F9E0;border-color:#7BC96F}
+.wish-bar{height:14px;background:#FFE8C2;border-radius:10px;overflow:hidden;margin:8px 0}.wish-fill{height:100%;background:linear-gradient(90deg,#FF8FAB,#FFB84D);transition:width .5s}
+.wish-btns{display:flex;gap:8px;margin-top:8px}.wish-btns button{padding:9px;font-size:13px}
 </style>
 </head>
 <body>
 
-<div class="top"><h1>🦖 DinoDompet</h1><button onclick="showHelp()">❓ Cara Main</button></div>
+<div class="top"><h1>🦖 DinoDompet</h1><div style="display:flex;gap:8px;align-items:center"><div class="coin-badge">🪙 <span id="coinTop">0</span></div><button onclick="showHelp()">❓</button></div></div>
 
 <div class="nav">
   <button id="btnHome" class="active" onclick="showPage('home')">🏠 Home</button>
   <button id="btnRekap" onclick="showPage('rekap')">📊 Rekap</button>
   <button id="btnWard" onclick="showPage('ward')">👗 Wardrobe</button>
+  <button id="btnWish" onclick="showPage('wish')">🎯 Target</button>
 </div>
 
 <div id="pageHome">
   <div class="card dino-box" id="dinoBox" onclick="pencetDino()">
-    <div class="dino-wrap"><div class="dino" id="dinoEmoji">🦖</div><div class="aksesori" id="dinoAksesori"></div></div>
-    <div class="bubble" id="dinoChat">Haiii! Pencet aku dong! Cek Wardrobe aku yang baru! 👗</div>
-    <div style="font-size:12px;margin-top:8px">🍽️ Kenyang: <b id="kenyangText">50%</b> • ❤️ Happy: <b id="happyText">80%</b></div>
+    <div class="dino" id="dinoEmoji">🦖</div>
+    <div class="bubble" id="dinoChat">Haiii! Udah bikin Target Nabung belum? Cek tab 🎯 Target!</div>
+    <div style="font-size:12px;margin-top:8px">🪙 Koin: <b id="coinHome">0</b> • 🍽️ Kenyang: <b id="kenyangText">50%</b> • ❤️ Happy: <b id="happyText">80%</b></div>
     <div class="bar" style="margin-bottom:0"><div class="bar-fill" id="kenyangBar" style="width:50%;background:#7BC96F"></div></div>
     <div class="food-row" onclick="event.stopPropagation()">
       <div class="food-btn" onclick="kasihMakan('🍎','Apel')">🍎</div>
@@ -63,7 +68,18 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
       <div class="food-btn" onclick="kasihMakan('🥩','Daging')">🥩</div>
       <div class="food-btn" onclick="kasihMakan('🍦','Es Krim')">🍦</div>
     </div>
-    <div style="font-size:11px;color:#666;margin-top:6px">Pencet makanan buat kasih makan • Pencet Dino buat ngobrol</div>
+    <div style="font-size:11px;color:#666;margin-top:6px">Pencet Dino buat ngobrol • Pencet makanan buat kasih makan</div>
+  </div>
+
+  <!-- MINI TARGET DI HOME -->
+  <div class="card" style="border:2px solid #FF8FAB">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>🎯 Target Nabung Kamu</h2><button style="width:auto;padding:6px 12px" class="btn-pink" onclick="showPage('wish')">Lihat Semua →</button></div>
+    <div id="miniWish"></div>
+  </div>
+
+  <div class="card" style="background:#FFF8DC;border:2px solid #FFD93D">
+    <h2>🪙 Cara Dapet Koin</h2>
+    <div style="font-size:13px;line-height:1.7">💰 Pemasukan = <b>+1 koin per 10rb</b><br>💸 Jajan &lt; 20rb = <b>+5 koin</b><br>💸 Jajan 20rb - 50rb = <b>+2 koin</b><br>😭 Jajan &gt; 100rb = <b>-5 koin</b><br>🎯 Target tercapai = <b>+20 koin!</b></div>
   </div>
 
   <div class="row">
@@ -95,15 +111,49 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
 
 <div id="pageWard" style="display:none">
   <div class="card preview-box" id="wardPreview">
-    <div class="dino-wrap"><div class="dino" style="font-size:90px" id="wardDino">🦖</div><div class="aksesori" id="wardAksesori"></div></div>
-    <div style="font-size:14px;margin-top:6px" id="wardNama">🦖 Dino Ijo - No Aksesoris</div>
-    <div style="font-size:12px;color:#666">Ini preview Dino kamu! Ganti-ganti di bawah ya!</div>
+    <div class="dino" style="font-size:90px" id="wardDino">🦖</div>
+    <div style="font-size:14px;margin-top:6px" id="wardNama">🦖 Dino Ijo - Kandang Hijau</div>
+    <div style="font-size:13px;margin-top:4px">🪙 Koin kamu: <b id="coinWard">0</b></div>
   </div>
-  <div class="card"><h2>🦖 Pilih Dino</h2><div class="ward-grid" id="gridDino"></div></div>
-  <div class="card"><h2>🎨 Warna Dino / Baju</h2><div style="font-size:12px;color:#888;margin-bottom:8px">Ini ngubah warna background + glow Dino-nya!</div><div class="ward-grid" id="gridWarna"></div></div>
-  <div class="card"><h2>👗 Aksesoris / Baju</h2><div class="ward-grid" id="gridAksesori"></div></div>
-  <div class="card"><h2>🏠 Warna Kandang</h2><div class="ward-grid" id="gridKandang"></div></div>
-  <button class="btn-main" onclick="randomOutfit()">🎲 Acak Outfit Dino!</button>
+  <div class="card"><h2>🦖 Toko Hewan - Pake Koin</h2><div class="ward-grid" id="gridDino"></div></div>
+  <div class="card"><h2>🏠 Warna Kandang - 10 Koin</h2><div class="ward-grid" id="gridKandang"></div></div>
+  <button class="btn-main" onclick="randomOutfit()">🎲 Acak (Yang udah dibeli aja!)</button>
+</div>
+
+<!-- PAGE TARGET / WISHLIST -->
+<div id="pageWish" style="display:none">
+  <div class="card" style="background:#FFF0F5;border:2px solid #FF8FAB;text-align:center">
+    <div style="font-size:48px">🎯</div>
+    <h2>Target Nabung / Wishlist</h2>
+    <div style="font-size:13px;line-height:1.6">Bikin target barang impian kamu!<br>Setiap nabung, progress-nya jalan.<br>Kalo udah 100%, dapet <b>+20 🪙</b>!</div>
+    <div style="font-size:14px;margin-top:8px">Total terkumpul di semua target: <b id="totalWishSaved">Rp 0</b></div>
+  </div>
+
+  <div class="card">
+    <h2>✨ Bikin Target Baru</h2>
+    <label style="font-size:13px;font-weight:700">Mau nabung buat apa?</label>
+    <input type="text" id="wishNama" placeholder="Cth: Skincare, Buldak 1 Dus, Sepatu, iPhone">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button style="width:auto;padding:8px 12px;background:#FFF6E9;border:2px solid #FFD9A0;font-size:12px" onclick="isiCepat('🍜 Buldak 1 Dus',50000)">🍜 Buldak 50rb</button>
+      <button style="width:auto;padding:8px 12px;background:#FFF6E9;border:2px solid #FFD9A0;font-size:12px" onclick="isiCepat('💄 Skincare',200000)">💄 Skincare 200rb</button>
+      <button style="width:auto;padding:8px 12px;background:#FFF6E9;border:2px solid #FFD9A0;font-size:12px" onclick="isiCepat('👟 Sepatu',500000)">👟 Sepatu 500rb</button>
+      <button style="width:auto;padding:8px 12px;background:#FFF6E9;border:2px solid #FFD9A0;font-size:12px" onclick="isiCepat('📱 HP Baru',2000000)">📱 HP 2jt</button>
+    </div>
+    <label style="font-size:13px;font-weight:700">Harganya berapa?</label>
+    <input type="number" id="wishTarget" placeholder="Cth: 200000">
+    <button class="btn-pink" onclick="tambahWish()">🎯 + Bikin Target</button>
+  </div>
+
+  <div class="card">
+    <h2>📋 Target Kamu (<span id="wishCount">0</span>)</h2>
+    <div id="wishList"></div>
+    <p id="wishEmpty" style="text-align:center;color:#aaa;font-size:13px">Belum ada target, yuk bikin satu! 🎯</p>
+  </div>
+
+  <div class="card" style="background:#E8F9E0">
+    <h2>💡 Tips Nabung dari Dino</h2>
+    <div style="font-size:13px;line-height:1.7" id="wishTips">Bikin target yang kecil dulu biar gampang tercapai! Misal target 50rb dulu, kalo udah berhasil, baru naik ke yang lebih gede. Dino bangga sama kamu! 💗</div>
+  </div>
 </div>
 
 <p style="text-align:center;font-size:12px;color:#aaa">Dibuat dengan 💗 sama Dino</p>
@@ -118,7 +168,7 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
 
 <div class="modal" id="modalHelp"><div class="modal-box">
   <div style="font-size:60px">🦖</div><h2>Selamat Datang di DinoDompet!</h2>
-  <div style="text-align:left;font-size:14px;line-height:1.7"><b>1. Set Budget</b> di Home<br><b>2. Setor Pengeluaran</b> pake tombol hijau<br><b>3. Pencet Dino</b> buat ngobrol<br><b>4. Kasih Makan</b> pake 🍎🍰<br><b>5. Cek Rekap</b> buat liat bar graph<br><b>6. Buka Wardrobe 👗</b> buat ganti baju + warna Dino!</div>
+  <div style="text-align:left;font-size:14px;line-height:1.7"><b>1. Set Budget</b> di Home<br><b>2. Setor Pengeluaran</b> pake tombol hijau<br><b>3. Bikin Target 🎯</b> di tab Target buat nabung barang impian!<br><b>4. Kumpulin Koin</b> dengan hemat!<br><b>5. Buka Wardrobe 👗</b> beli hewan baru pake koin!</div>
   <button class="btn-main" style="margin-top:14px" onclick="closeHelp()">Oke, Paham! 🦖</button>
   <label style="font-size:12px;color:#888;display:block;margin-top:8px"><input type="checkbox" id="dontShow" style="width:auto"> Jangan tampilin lagi</label>
 </div></div>
@@ -128,18 +178,22 @@ let data=JSON.parse(localStorage.getItem('dinoData')||'[]');
 let budget=parseInt(localStorage.getItem('dinoBudget')||'0');
 let kenyang=parseInt(localStorage.getItem('dinoKenyang')||'50');
 let happy=parseInt(localStorage.getItem('dinoHappy')||'80');
-let ward=JSON.parse(localStorage.getItem('dinoWard')||'{"dino":"🦖","warna":"#D6F5C8","warnaNama":"Ijo Mint","aks":"", "aksNama":"No Aksesoris","kandang":"#D6F5C8"}');
+let coins=parseInt(localStorage.getItem('dinoCoins')||'0');
+let ward=JSON.parse(localStorage.getItem('dinoWard2')||'{"dino":"🦖","kandang":"#D6F5C8","kandangNama":"Hijau"}');
+let ownedDino=JSON.parse(localStorage.getItem('dinoOwned')||'["🦖"]');
+let ownedKandang=JSON.parse(localStorage.getItem('dinoOwnedKandang')||'["#D6F5C8"]');
+let wishlist=JSON.parse(localStorage.getItem('dinoWish')||'[]');
 let jenisSetor='keluar',kategoriPilih='Jajan 🍜';
 let katKeluar=['Makan 🍚','Jajan 🍜','Transport 🛵','Belanja 🛍️','Nongkrong ☕','Lainnya ✨'];
 let katMasuk=['Gajian 💼','Jualan 🛍️','Hadiah 🎁','Lainnya ✨'];
 if(budget) document.getElementById('budgetInput').value=budget;
-
-function save(){localStorage.setItem('dinoData',JSON.stringify(data));localStorage.setItem('dinoBudget',budget);localStorage.setItem('dinoKenyang',kenyang);localStorage.setItem('dinoHappy',happy);localStorage.setItem('dinoWard',JSON.stringify(ward));render();applyWard();}
+function save(){localStorage.setItem('dinoData',JSON.stringify(data));localStorage.setItem('dinoBudget',budget);localStorage.setItem('dinoKenyang',kenyang);localStorage.setItem('dinoHappy',happy);localStorage.setItem('dinoCoins',coins);localStorage.setItem('dinoWard2',JSON.stringify(ward));localStorage.setItem('dinoOwned',JSON.stringify(ownedDino));localStorage.setItem('dinoOwnedKandang',JSON.stringify(ownedKandang));localStorage.setItem('dinoWish',JSON.stringify(wishlist));render();applyWard();}
 function showPage(p){
-  ['home','rekap','ward'].forEach(x=>{document.getElementById('page'+(x==='home'?'Home':x==='rekap'?'Rekap':'Ward')).style.display = p===x?'block':'none';});
-  document.getElementById('btnHome').classList.toggle('active',p==='home');
-  document.getElementById('btnRekap').classList.toggle('active',p==='rekap');
-  document.getElementById('btnWard').classList.toggle('active',p==='ward');
+  document.getElementById('pageHome').style.display=p==='home'?'block':'none';
+  document.getElementById('pageRekap').style.display=p==='rekap'?'block':'none';
+  document.getElementById('pageWard').style.display=p==='ward'?'block':'none';
+  document.getElementById('pageWish').style.display=p==='wish'?'block':'none';
+  ['Home','Rekap','Ward','Wish'].forEach(x=>{document.getElementById('btn'+x).classList.toggle('active',p===x.toLowerCase());});
   render();
 }
 function showHelp(){document.getElementById('modalHelp').classList.add('show');}
@@ -153,71 +207,120 @@ function kirimSetor(){
   let cat=document.getElementById('catatan').value||kategoriPilih; let now=new Date();
   data.unshift({nom,jenis:jenisSetor,kat:kategoriPilih,cat,tgl:now.toLocaleDateString('id-ID',{day:'numeric',month:'short'}),bulan:now.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),monthKey:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')});
   document.getElementById('nominal').value='';document.getElementById('catatan').value=''; closeSetor();
-  let chat=document.getElementById('dinoChat');
-  if(jenisSetor==='masuk'){chat.innerHTML=`YEAY! Dapat ${nom.toLocaleString('id-ID')}! Pinter! 💰✨`;}
-  else if(nom>=100000){chat.innerHTML=`⚠️ TW! ${nom.toLocaleString('id-ID')} sekali setor?! Panik! 😭`;}
-  else if(nom>=50000){chat.innerHTML=`Hmm ${nom.toLocaleString('id-ID')} buat ${cat}, lumayan ya. Besok hemat dikit oke? 🥺`;}
-  else{chat.innerHTML=`Yay! Cuma ${nom.toLocaleString('id-ID')}! Hemat banget, Dino bangga! 💗`;}
+  let chat=document.getElementById('dinoChat'); let coinMsg='';
+  if(jenisSetor==='masuk'){let dapat=Math.floor(nom/10000); coins+=dapat; coinMsg=` +${dapat} koin!`; chat.innerHTML=`YEAY! Dapat Rp ${nom.toLocaleString('id-ID')}! +${dapat} 🪙! Pinter! 💰✨`;}
+  else if(nom<20000){coins+=5; coinMsg=' +5 koin!'; chat.innerHTML=`Yay! Cuma Rp ${nom.toLocaleString('id-ID')}! Hemat! +5 🪙! 💗`;}
+  else if(nom<=50000){coins+=2; coinMsg=' +2 koin!'; chat.innerHTML=`Hmm Rp ${nom.toLocaleString('id-ID')} buat ${cat}, masih oke! +2 🪙 🥺`;}
+  else if(nom>=100000){coins=Math.max(0,coins-5); coinMsg=' -5 koin!'; chat.innerHTML=`⚠️ TW! Rp ${nom.toLocaleString('id-ID')} sekali jajan?! -5 🪙! 😭`;}
+  else{chat.innerHTML=`Rp ${nom.toLocaleString('id-ID')} buat ${cat}, lumayan ya. Semangat nabung!`;}
   happy=Math.min(100,happy+2); save();
+  if(coinMsg) setTimeout(()=>{alert('Koin kamu: '+coins+' 🪙'+coinMsg);},300);
 }
 function setBudget(){budget=parseInt(document.getElementById('budgetInput').value)||0;save();alert('Budget Rp '+budget.toLocaleString('id-ID')+'! Dino siap jagain!');}
 function hapus(i){data.splice(i,1);save();}
-function resetSemua(){if(confirm('Hapus semua data?')){data=[];budget=0;document.getElementById('budgetInput').value='';save();}}
+function resetSemua(){if(confirm('Hapus semua data? Koin & Target juga ke-reset!')){data=[];budget=0;coins=0;wishlist=[];ownedDino=["🦖"];ownedKandang=["#D6F5C8"];ward={dino:"🦖",kandang:"#D6F5C8",kandangNama:"Hijau"};document.getElementById('budgetInput').value='';save();}}
+const reaksiDino=['Halo bestie! Udah minum air belum? 🥤','Aku laper... kasih 🍰 dong!','HAHAHA kamu lucu banget!','Eits, geli tau dicolek!','Asik! Dino mau joget! 💃','Jangan boros ya, aku khawatir...','Kamu hebat udah mau nabung!','Udah bikin Target Nabung belum? Cek tab 🎯!','Eh, aku nemu koin nih! Buat kamu! 🪙','Kumpulin koin terus ya, biar bisa beli Unicorn! 🦄'];
+function pencetDino(){let el=document.getElementById('dinoEmoji'); el.classList.add('jump'); setTimeout(()=>el.classList.remove('jump'),300); let r=reaksiDino[Math.floor(Math.random()*reaksiDino.length)]; if(Math.random()<0.3){coins+=1; r+=' +1 🪙 bonus!';} document.getElementById('dinoChat').innerHTML=r; happy=Math.min(100,happy+3); save();}
+function kasihMakan(emoji,nama){kenyang=Math.min(100,kenyang+15); happy=Math.min(100,happy+10); let el=document.getElementById('dinoEmoji'); el.textContent='😋'; el.classList.add('jump'); setTimeout(()=>{el.classList.remove('jump'); el.textContent=ward.dino;},600); document.getElementById('dinoChat').innerHTML = kenyang>=90?`Kenyang banget! Makasih ${nama} ${emoji}! Burp! 😋💗`:`Nyam nyam! Enak banget ${nama} ${emoji}! Makasih! 🥰`; save();}
 
-const reaksiDino=[['🦖','Halo bestie! Udah minum air belum? 🥤'],['🦕','Aku laper... kasih 🍰 dong!'],['😆','HAHAHA kamu lucu banget!'],['🤭','Eits, geli tau dicolek!'],['🕺','Asik! Dino mau joget! 💃'],['🥺','Jangan boros ya, aku khawatir...'],['😴','Zzz... tetep temenin kamu!'],['💗','Kamu hebat udah mau nabung!'],['🤔','Hari ini jajan apa ya? Yang murah aja!'],['👗','Gimana outfit baru aku? Gemes kan? Cek Wardrobe!']];
-function pencetDino(){
-  let el=document.getElementById('dinoEmoji'); el.classList.add('jump'); setTimeout(()=>el.classList.remove('jump'),300);
-  let r=reaksiDino[Math.floor(Math.random()*reaksiDino.length)];
-  document.getElementById('dinoChat').innerHTML=r[1]; happy=Math.min(100,happy+3); save();
+// WISHLIST
+function isiCepat(nama,harga){document.getElementById('wishNama').value=nama; document.getElementById('wishTarget').value=harga;}
+function tambahWish(){
+  let nama=document.getElementById('wishNama').value.trim();
+  let target=parseInt(document.getElementById('wishTarget').value);
+  if(!nama) return alert('Isi dulu mau nabung buat apa!');
+  if(!target) return alert('Isi harganya berapa!');
+  wishlist.unshift({nama,target,terkumpul:0,done:false});
+  document.getElementById('wishNama').value=''; document.getElementById('wishTarget').value='';
+  document.getElementById('dinoChat').innerHTML=`Yay! Target baru: ${nama} - Rp ${target.toLocaleString('id-ID')}! Semangat nabung! 🎯💗`;
+  save(); showPage('wish');
 }
-function kasihMakan(emoji,nama){
-  kenyang=Math.min(100,kenyang+15); happy=Math.min(100,happy+10);
-  let el=document.getElementById('dinoEmoji'); let old=el.textContent; el.textContent='😋'; el.classList.add('jump');
-  setTimeout(()=>{el.classList.remove('jump'); el.textContent=ward.dino;},600);
-  document.getElementById('dinoChat').innerHTML = kenyang>=90?`Kenyang banget! Makasih ${nama} ${emoji}! Burp! 😋💗`:`Nyam nyam! Enak banget ${nama} ${emoji}! Makasih! 🥰`; save();
+function nabungWish(i){
+  let jml=parseInt(prompt('Mau nabung berapa buat "'+wishlist[i].nama+'"?', '20000'));
+  if(!jml || jml<=0) return;
+  wishlist[i].terkumpul+=jml;
+  if(wishlist[i].terkumpul>=wishlist[i].target && !wishlist[i].done){
+    wishlist[i].done=true; wishlist[i].terkumpul=wishlist[i].target; coins+=20;
+    document.getElementById('dinoChat').innerHTML=`🎉🎉 TARGET TERCAPAI! ${wishlist[i].nama} udah kebeli! +20 🪙! Dino bangga banget!`;
+    setTimeout(()=>{alert('🎉 TARGET TERCAPAI!\n\n'+wishlist[i].nama+' udah terkumpul Rp '+wishlist[i].target.toLocaleString('id-ID')+'!\nKamu dapet +20 koin! 🪙\n\nBoleh beli sekarang!');},200);
+  } else {
+    document.getElementById('dinoChat').innerHTML=`Yeay! Nabung Rp ${jml.toLocaleString('id-ID')} buat ${wishlist[i].nama}! Tinggal Rp ${(wishlist[i].target-wishlist[i].terkumpul).toLocaleString('id-ID')} lagi! 💪`;
+  }
+  save();
+}
+function hapusWish(i){if(confirm('Hapus target "'+wishlist[i].nama+'"?')){wishlist.splice(i,1); save();}}
+function renderWish(){
+  let total=wishlist.reduce((a,b)=>a+b.terkumpul,0);
+  document.getElementById('totalWishSaved').textContent='Rp '+total.toLocaleString('id-ID');
+  document.getElementById('wishCount').textContent=wishlist.length;
+  document.getElementById('wishEmpty').style.display=wishlist.length?'none':'block';
+  document.getElementById('wishList').innerHTML=wishlist.map((w,i)=>{
+    let persen=Math.min(100,Math.round(w.terkumpul/w.target*100));
+    let sisa=w.target-w.terkumpul;
+    return `<div class="wish-card ${w.done?'done':''}">
+      <div style="display:flex;justify-content:space-between;align-items:start"><div><b style="font-size:15px">${w.done?'🎉 ':''}${w.nama}</b><div style="font-size:13px;color:#666">Rp ${w.terkumpul.toLocaleString('id-ID')} / Rp ${w.target.toLocaleString('id-ID')}</div></div><div style="text-align:right"><b style="font-size:16px;color:${w.done?'#2E9E4F':'#FF8FAB'}">${persen}%</b></div></div>
+      <div class="wish-bar"><div class="wish-fill" style="width:${persen}%"></div></div>
+      <div style="font-size:12px;color:#666">${w.done?'✅ UDAH TERCAPAI! Boleh beli sekarang! 🎉':'Sisa: Rp '+sisa.toLocaleString('id-ID')+' lagi • '+ (persen>=75?'Dikit lagi! 🔥':persen>=50?'Setengah jalan! 💪':'Semangat! 💗')}</div>
+      <div class="wish-btns">${w.done?'':`<button class="btn-pink" onclick="nabungWish(${i})">💰 + Nabung</button>`}<button class="btn-dark" style="background:#FFE3E3;color:#D33" onclick="hapusWish(${i})">🗑️ Hapus</button></div>
+    </div>`;
+  }).join('');
+  // mini di home
+  document.getElementById('miniWish').innerHTML = wishlist.length ? wishlist.slice(0,2).map((w,i)=>{
+    let persen=Math.min(100,Math.round(w.terkumpul/w.target*100));
+    return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${w.nama}</b></span><span>${persen}%</span></div><div class="wish-bar" style="margin:4px 0"><div class="wish-fill" style="width:${persen}%"></div></div><div style="font-size:12px;color:#666">Rp ${w.terkumpul.toLocaleString('id-ID')} / Rp ${w.target.toLocaleString('id-ID')}</div></div>`;
+  }).join('') + `<button class="btn-pink" style="margin-top:6px" onclick="showPage('wish')">🎯 + Nabung / Bikin Target</button>` : `<p style="font-size:13px;color:#888;text-align:center">Belum ada target. Yuk bikin target pertama kamu!<br><button class="btn-pink" style="margin-top:8px" onclick="showPage('wish')">🎯 Bikin Target Sekarang</button></p>`;
+  // tips dinamis
+  if(wishlist.length===0) document.getElementById('wishTips').innerHTML='Bikin target yang kecil dulu biar gampang tercapai! Misal target 50rb dulu, kalo udah berhasil, baru naik ke yang lebih gede. Dino bangga sama kamu! 💗';
+  else if(wishlist.some(w=>w.done)) document.getElementById('wishTips').innerHTML='WOW! Ada target yang udah tercapai! Kamu hebat banget! 🎉 Jangan lupa kasih reward ke diri sendiri, tapi tetep hemat ya!';
+  else {
+    let top=wishlist[0]; let persen=Math.round(top.terkumpul/top.target*100);
+    document.getElementById('wishTips').innerHTML=`Target teratas kamu: <b>${top.nama}</b> udah ${persen}%! Tinggal Rp ${(top.target-top.terkumpul).toLocaleString('id-ID')} lagi! Kalo kamu hemat jajan 20rb per hari, ${Math.ceil((top.target-top.terkumpul)/20000)} hari lagi tercapai! 💪`;
+  }
 }
 
-// WARDROBE
-let listDino=[['🦖','Dino Ijo'],['🦕','Dino Leher Panjang'],['🐲','Naga Gemes'],['🐢','Kura Gemes'],['🦎','Bunglon'],['🐊','Buaya Kecil']];
-let listWarna=[['#D6F5C8','Ijo Mint'],['#FFD6E8','Pink'],['#CDE7FF','Biru'],['#E2D4FF','Ungu'],['#FFE4B8','Orange'],['#FFF9B8','Kuning']];
-let listAks=[['','No Aksesoris'],['👑','Mahkota'],['🎀','Pita'],['🕶️','Kacamata'],['🎩','Topi'],['🌸','Bunga'],['🧢','Topi Dino'],['🎧','Headphone']];
-let listKandang=[['#D6F5C8','Hijau'],['#FFD6E8','Pink'],['#CDE7FF','Biru'],['#E2D4FF','Ungu'],['#FFF3CD','Krem'],['#FFE4B8','Peach']];
+// TOKO
+let listDino=[['🦖','Dino Ijo',0],['🐥','Ayam Gemes',20],['🐢','Kura Gemes',30],['🦎','Bunglon',40],['🐊','Buaya Kecil',40],['🐲','Naga Gemes',50],['🦕','Dino Leher Panjang',60],['🦄','Unicorn Langka',100]];
+let listKandang=[['#D6F5C8','Hijau',0],['#FFD6E8','Pink',10],['#CDE7FF','Biru',10],['#E2D4FF','Ungu',10],['#FFF3CD','Krem',10],['#FFE4B8','Peach',10]];
 function buildWard(){
-  document.getElementById('gridDino').innerHTML=listDino.map(([e,n])=>`<div class="ward-item ${ward.dino===e?'sel':''}" onclick="setWard('dino','${e}')"><span>${e}</span><small>${n}</small></div>`).join('');
-  document.getElementById('gridWarna').innerHTML=listWarna.map(([c,n])=>`<div class="ward-item ${ward.warna===c?'sel':''}" onclick="setWard('warna','${c}')"><div class="color-dot" style="background:${c}"></div><small>${n}</small></div>`).join('');
-  document.getElementById('gridAksesori').innerHTML=listAks.map(([e,n])=>`<div class="ward-item ${ward.aks===e?'sel':''}" onclick="setWard('aks','${e}')"><span>${e||'❌'}</span><small>${n}</small></div>`).join('');
-  document.getElementById('gridKandang').innerHTML=listKandang.map(([c,n])=>`<div class="ward-item ${ward.kandang===c?'sel':''}" onclick="setWard('kandang','${c}')"><div class="color-dot" style="background:${c}"></div><small>${n}</small></div>`).join('');
+  document.getElementById('gridDino').innerHTML=listDino.map(([e,n,price])=>{
+    let owned=ownedDino.includes(e); let isNow=ward.dino===e;
+    let label = isNow?'✅ Dipake': owned?'✅ Udah Punya': price===0?'GRATIS':`🪙 ${price} koin`;
+    return `<div class="ward-item ${isNow?'sel':''}" onclick="beliDino('${e}',${price})"><span>${e}${!owned?' 🔒':''}</span><small>${n}</small><br><span class="price ${isNow?'now':owned?'owned':''}">${label}</span></div>`;
+  }).join('');
+  document.getElementById('gridKandang').innerHTML=listKandang.map(([c,n,price])=>{
+    let owned=ownedKandang.includes(c); let isNow=ward.kandang===c;
+    let label = isNow?'✅ Dipake': owned?'✅ Udah Punya': price===0?'GRATIS':`🪙 ${price} koin`;
+    return `<div class="ward-item ${isNow?'sel':''}" onclick="beliKandang('${c}',${price})"><div class="color-dot" style="background:${c}"></div><small>${n}</small><br><span class="price ${isNow?'now':owned?'owned':''}">${label}</span></div>`;
+  }).join('');
+  document.getElementById('coinWard').textContent=coins;
 }
-function setWard(key,val){
-  ward[key]=val;
-  if(key==='warna') ward.warnaNama=listWarna.find(x=>x[0]===val)?.[1]||'';
-  if(key==='aks') ward.aksNama=listAks.find(x=>x[0]===val)?.[1]||'';
-  let namaDino=listDino.find(x=>x[0]===ward.dino)?.[1]||'Dino';
-  document.getElementById('dinoChat').innerHTML=`Yay! Outfit baru! ${namaDino} + ${ward.aksNama} + Warna ${ward.warnaNama}! Gemes banget! 👗✨`;
-  save(); buildWard();
+function beliDino(e,price){
+  if(ward.dino===e) return;
+  if(ownedDino.includes(e)){ward.dino=e; document.getElementById('dinoChat').innerHTML=`Yay! Ganti jadi ${listDino.find(x=>x[0]===e)[1]}! Gemes! 🦖✨`; save(); return;}
+  if(coins<price){alert(`Koin kurang! Butuh ${price} koin, kamu punya ${coins}. Hemat dulu yuk! 🪙`); return;}
+  if(!confirm(`Beli ${listDino.find(x=>x[0]===e)[1]} seharga ${price} koin?`)) return;
+  coins-=price; ownedDino.push(e); ward.dino=e; document.getElementById('dinoChat').innerHTML=`YAY! Berhasil beli ${listDino.find(x=>x[0]===e)[1]}! Sisa koin: ${coins} 🪙`; save();
 }
-function randomOutfit(){
-  ward.dino=listDino[Math.floor(Math.random()*listDino.length)][0];
-  ward.warna=listWarna[Math.floor(Math.random()*listWarna.length)][0];
-  ward.aks=listAks[Math.floor(Math.random()*listAks.length)][0];
-  ward.kandang=listKandang[Math.floor(Math.random()*listKandang.length)][0];
-  ward.warnaNama=listWarna.find(x=>x[0]===ward.warna)?.[1]||''; ward.aksNama=listAks.find(x=>x[0]===ward.aks)?.[1]||'';
-  document.getElementById('dinoChat').innerHTML=`WOW! Dino ganti outfit acak! Suka gak? 🎲👗`; save(); buildWard();
+function beliKandang(c,price){
+  if(ward.kandang===c) return;
+  if(ownedKandang.includes(c)){ward.kandang=c; ward.kandangNama=listKandang.find(x=>x[0]===c)[1]; save(); return;}
+  if(coins<price){alert(`Koin kurang! Butuh ${price} koin, kamu punya ${coins}.`); return;}
+  if(!confirm(`Beli kandang ${listKandang.find(x=>x[0]===c)[1]} seharga ${price} koin?`)) return;
+  coins-=price; ownedKandang.push(c); ward.kandang=c; ward.kandangNama=listKandang.find(x=>x[0]===c)[1]; save();
 }
+function randomOutfit(){ward.dino=ownedDino[Math.floor(Math.random()*ownedDino.length)]; ward.kandang=ownedKandang[Math.floor(Math.random()*ownedKandang.length)]; ward.kandangNama=listKandang.find(x=>x[0]===ward.kandang)?.[1]||''; document.getElementById('dinoChat').innerHTML=`WOW! Dino ganti acak! 🎲👗`; save(); buildWard();}
 function applyWard(){
   let namaDino=listDino.find(x=>x[0]===ward.dino)?.[1]||'Dino';
   document.getElementById('dinoEmoji').textContent=ward.dino;
-  document.getElementById('dinoAksesori').textContent=ward.aks;
   document.getElementById('dinoBox').style.background=ward.kandang;
-  document.getElementById('dinoBox').style.boxShadow=`0 0 0 3px ${ward.warna} inset`;
   document.getElementById('wardDino').textContent=ward.dino;
-  document.getElementById('wardAksesori').textContent=ward.aks;
   document.getElementById('wardPreview').style.background=ward.kandang;
-  document.getElementById('wardNama').textContent=`${ward.dino} ${namaDino} - ${ward.aksNama} - Warna ${ward.warnaNama}`;
+  document.getElementById('wardNama').textContent=`${ward.dino} ${namaDino} - Kandang ${ward.kandangNama||'Hijau'}`;
   buildWard();
 }
-
 function render(){
+  document.getElementById('coinTop').textContent=coins;
+  document.getElementById('coinHome').textContent=coins;
   let masuk=data.filter(d=>d.jenis==='masuk').reduce((a,b)=>a+b.nom,0);
   let keluar=data.filter(d=>d.jenis==='keluar').reduce((a,b)=>a+b.nom,0);
   document.getElementById('totalIn').textContent='Rp '+masuk.toLocaleString('id-ID');
@@ -249,7 +352,8 @@ function render(){
   let byKat={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{byKat[d.kat]=(byKat[d.kat]||0)+d.nom;});
   document.getElementById('rekapKategori').innerHTML=Object.entries(byKat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${k}</span><b>Rp ${v.toLocaleString('id-ID')}</b></div>`).join('')||'Belum ada data';
   let topKat=Object.entries(byKat).sort((a,b)=>b[1]-a[1])[0];
-  document.getElementById('insight').innerHTML=topKat?`Paling boros di <b>${topKat[0]}</b> sebesar <b>Rp ${topKat[1].toLocaleString('id-ID')}</b>!<br>Total spend: <b>Rp ${keluar.toLocaleString('id-ID')}</b><br>${budget?`Sisa budget: <b>Rp ${sisaB.toLocaleString('id-ID')}</b>`:''}`:'Belum ada data, yuk setor dulu!';
+  document.getElementById('insight').innerHTML=topKat?`Paling boros di <b>${topKat[0]}</b> sebesar <b>Rp ${topKat[1].toLocaleString('id-ID')}</b>!<br>Total spend: <b>Rp ${keluar.toLocaleString('id-ID')}</b><br>${budget?`Sisa budget: <b>Rp ${sisaB.toLocaleString('id-ID')}</b>`:''}<br>Koin: <b>${coins} 🪙</b>`:'Belum ada data, yuk setor dulu!';
+  renderWish();
 }
 applyWard(); render();
 </script>
