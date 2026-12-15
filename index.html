@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DinoDompet v2 - Gemes</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DinoDompet - Wardrobe</title>
 <style>
-  *{ -webkit-tap-highlight-color: transparent !important; -webkit-touch-callout: none !important; }
-button, .dino-box, .food-row button, .dino{ outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; user-select: none; touch-action: manipulation; }
-button:focus, .dino-box:focus{ outline: none !important; }
-.dino-box:active{ background:#D6F5C8 !important; }
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;-webkit-tap-highlight-color:rgba(0,0,0,0) !important;-webkit-tap-highlight-color:transparent !important;-webkit-touch-callout:none !important;outline:none !important}
+html{-webkit-tap-highlight-color:transparent}
 body{background:#FFF6E9;margin:0;padding:16px;padding-bottom:100px;color:#4A3B32}
 .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);margin-bottom:14px}
 h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .top button{width:auto;padding:8px 12px;background:#4A3B32;color:#fff;border:none;border-radius:20px;font-size:13px}
-.dino-box{text-align:center;background:#D6F5C8;border-radius:24px;padding:16px;cursor:pointer;user-select:none}
-.dino{font-size:82px;transition:transform .2s;display:inline-block}
+.dino-box{text-align:center;background:#D6F5C8;border-radius:24px;padding:16px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dino-wrap{position:relative;display:inline-block;line-height:1}
+.dino{font-size:86px;transition:transform .2s;display:inline-block;user-select:none}
 .dino.jump{transform:translateY(-18px) rotate(-8deg) scale(1.15)}
+.aksesori{position:absolute;font-size:34px;top:-18px;left:50%;transform:translateX(-50%);pointer-events:none}
 .bubble{background:#fff;border-radius:16px;padding:12px;margin-top:8px;font-size:14px;line-height:1.5;border:2px solid #B7E89A;min-height:44px}
 .row{display:flex;gap:10px}.stat{flex:1;background:#FFF0D6;border-radius:16px;padding:12px;text-align:center}.stat b{font-size:16px;display:block}.stat span{font-size:11px;opacity:.7}
 input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #FFD9A0;margin-bottom:10px;font-size:14px;background:#FFFBF2}
@@ -25,42 +24,52 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
 .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #FFE0B3;font-size:14px}.item small{color:#999;display:block}
 .bar{height:12px;background:#FFE8C2;border-radius:10px;overflow:hidden;margin:6px 0 12px}.bar-fill{height:100%;background:#FF8A7A;transition:width .5s}
 .tag{font-size:11px;background:#E8F9E0;padding:3px 8px;border-radius:20px}
-.nav{display:flex;gap:10px;margin-bottom:14px}.nav button{flex:1;background:#fff;border:2px solid #FFD9A0}.nav button.active{background:#4A3B32;color:#fff;border-color:#4A3B32}
+.nav{display:flex;gap:8px;margin-bottom:14px}.nav button{flex:1;background:#fff;border:2px solid #FFD9A0;padding:11px 4px;font-size:13px}.nav button.active{background:#4A3B32;color:#fff;border-color:#4A3B32}
 .cat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}.cat-grid button{background:#FFF6E9;border:2px solid #FFD9A0;padding:12px 4px;font-size:13px}.cat-grid button.sel{background:#7BC96F;color:#fff;border-color:#7BC96F}
-.food-row{display:flex;gap:8px;justify-content:center;margin-top:10px}.food-row button{width:56px;height:56px;font-size:26px;background:#fff;border:2px solid #FFD9A0;border-radius:50%;padding:0}
+.food-row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.food-btn{width:56px;height:56px;font-size:26px;background:#fff;border:2px solid #FFD9A0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation}
+.food-btn:active{transform:scale(.9);background:#FFF0D6}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:99}.overlay.show{display:flex}
 .sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.modal.show{display:flex}.modal-box{background:#fff;border-radius:24px;padding:22px;width:100%;max-width:400px;text-align:center}
-.mini-bar{display:flex;align-items:end;gap:12px;height:140px;border-bottom:2px solid #eee;padding:0 4px;margin:14px 0}.mini-col{flex:1;text-align:center}.mini-fill{background:#FF8A7A;border-radius:8px 8px 0 0;margin:0 auto;min-height:8px;transition:height .5s}.mini-col span{font-size:11px;display:block;margin-top:6px}
+.mini-bar{display:flex;align-items:end;gap:12px;height:140px;border-bottom:2px solid #eee;padding:0 4px;margin:14px 0}.mini-col{flex:1;text-align:center}.mini-fill{background:#FF8A7A;border-radius:8px 8px 0 0;margin:0 auto;min-height:8px}.mini-col span{font-size:11px;display:block;margin-top:6px}
+.ward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.ward-item{background:#FFF6E9;border:2px solid #FFD9A0;border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;user-select:none;touch-action:manipulation}
+.ward-item.sel{border-color:#7BC96F;background:#E8F9E0;transform:scale(1.05)}
+.ward-item span{font-size:28px;display:block}.ward-item small{font-size:11px}
+.color-dot{width:34px;height:34px;border-radius:50%;margin:0 auto;border:3px solid #fff;box-shadow:0 0 0 2px #FFD9A0}
+.preview-box{text-align:center;border-radius:20px;padding:16px;margin-bottom:14px}
 </style>
 </head>
 <body>
 
 <div class="top"><h1>🦖 DinoDompet</h1><button onclick="showHelp()">❓ Cara Main</button></div>
 
-<!-- NAV -->
-<div class="nav"><button id="btnHome" class="active" onclick="showPage('home')">🏠 Home</button><button id="btnRekap" onclick="showPage('rekap')">📊 Rekap Bulanan</button></div>
+<div class="nav">
+  <button id="btnHome" class="active" onclick="showPage('home')">🏠 Home</button>
+  <button id="btnRekap" onclick="showPage('rekap')">📊 Rekap</button>
+  <button id="btnWard" onclick="showPage('ward')">👗 Wardrobe</button>
+</div>
 
-<!-- HOME -->
 <div id="pageHome">
-  <div class="card dino-box" onclick="pencetDino()">
-    <div class="dino" id="dinoEmoji">🦖</div>
-    <div class="bubble" id="dinoChat">Haiii! Pencet aku dong! Aku bisa ngomong loh! 🍰</div>
+  <div class="card dino-box" id="dinoBox" onclick="pencetDino()">
+    <div class="dino-wrap"><div class="dino" id="dinoEmoji">🦖</div><div class="aksesori" id="dinoAksesori"></div></div>
+    <div class="bubble" id="dinoChat">Haiii! Pencet aku dong! Cek Wardrobe aku yang baru! 👗</div>
     <div style="font-size:12px;margin-top:8px">🍽️ Kenyang: <b id="kenyangText">50%</b> • ❤️ Happy: <b id="happyText">80%</b></div>
     <div class="bar" style="margin-bottom:0"><div class="bar-fill" id="kenyangBar" style="width:50%;background:#7BC96F"></div></div>
     <div class="food-row" onclick="event.stopPropagation()">
-      <button onclick="kasihMakan('🍎','Apel')">🍎</button>
-      <button onclick="kasihMakan('🍰','Kue')">🍰</button>
-      <button onclick="kasihMakan('🥩','Daging')">🥩</button>
-      <button onclick="kasihMakan('🍦','Es Krim')">🍦</button>
+      <div class="food-btn" onclick="kasihMakan('🍎','Apel')">🍎</div>
+      <div class="food-btn" onclick="kasihMakan('🍰','Kue')">🍰</div>
+      <div class="food-btn" onclick="kasihMakan('🥩','Daging')">🥩</div>
+      <div class="food-btn" onclick="kasihMakan('🍦','Es Krim')">🍦</div>
     </div>
-    <div style="font-size:11px;color:#666;margin-top:6px">Pencet makanan buat kasih makan Dino • Pencet Dino buat ajak ngobrol</div>
+    <div style="font-size:11px;color:#666;margin-top:6px">Pencet makanan buat kasih makan • Pencet Dino buat ngobrol</div>
   </div>
 
   <div class="row">
     <div class="stat"><span>MASUK</span><b id="totalIn">Rp 0</b></div>
     <div class="stat"><span>KELUAR</span><b id="totalOut" style="color:#FF6B6B">Rp 0</b></div>
-    <div class="stat"><span>SISA UANG</span><b id="sisa" style="color:#4CAF50">Rp 0</b></div>
+    <div class="stat"><span>SISA</span><b id="sisa" style="color:#4CAF50">Rp 0</b></div>
   </div>
 
   <div class="card">
@@ -75,142 +84,137 @@ button{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;fon
   <button class="btn-main" style="font-size:17px;padding:16px;margin-bottom:10px" onclick="openSetor('keluar')">💸 Setor Pengeluaran</button>
   <button class="btn-gold" style="margin-bottom:14px" onclick="openSetor('masuk')">💰 Setor Pemasukan</button>
 
-  <div class="card">
-    <h2>📝 Riwayat Terakhir</h2>
-    <div id="list"></div>
-    <p id="empty" style="text-align:center;color:#aaa;font-size:13px">Belum ada transaksi, yuk setor dulu! 🦖</p>
-    <button class="btn-dark" style="margin-top:10px;background:#FFE3E3;color:#D33" onclick="resetSemua()">🗑️ Reset Semua</button>
-  </div>
+  <div class="card"><h2>📝 Riwayat Terakhir</h2><div id="list"></div><p id="empty" style="text-align:center;color:#aaa;font-size:13px">Belum ada transaksi! 🦖</p><button class="btn-dark" style="margin-top:10px;background:#FFE3E3;color:#D33" onclick="resetSemua()">🗑️ Reset Semua</button></div>
 </div>
 
-<!-- REKAP -->
 <div id="pageRekap" style="display:none">
-  <div class="card">
-    <h2>📊 Spend Per Bulan - Bar Graph</h2>
-    <div class="mini-bar" id="barGraph"></div>
-    <div id="rekapBulan" style="font-size:14px"></div>
+  <div class="card"><h2>📊 Spend Per Bulan</h2><div class="mini-bar" id="barGraph"></div><div id="rekapBulan" style="font-size:14px"></div></div>
+  <div class="card"><h2>🏆 Paling Boros</h2><div id="rekapKategori" style="font-size:13px"></div></div>
+  <div class="card"><h2>💡 Insight Dino</h2><div id="insight" style="font-size:14px;line-height:1.6"></div></div>
+</div>
+
+<div id="pageWard" style="display:none">
+  <div class="card preview-box" id="wardPreview">
+    <div class="dino-wrap"><div class="dino" style="font-size:90px" id="wardDino">🦖</div><div class="aksesori" id="wardAksesori"></div></div>
+    <div style="font-size:14px;margin-top:6px" id="wardNama">🦖 Dino Ijo - No Aksesoris</div>
+    <div style="font-size:12px;color:#666">Ini preview Dino kamu! Ganti-ganti di bawah ya!</div>
   </div>
-  <div class="card">
-    <h2>🏆 Paling Boros - Kategori</h2>
-    <div id="rekapKategori" style="font-size:13px"></div>
-  </div>
-  <div class="card">
-    <h2>💡 Insight Dino</h2>
-    <div id="insight" style="font-size:14px;line-height:1.6"></div>
-  </div>
+  <div class="card"><h2>🦖 Pilih Dino</h2><div class="ward-grid" id="gridDino"></div></div>
+  <div class="card"><h2>🎨 Warna Dino / Baju</h2><div style="font-size:12px;color:#888;margin-bottom:8px">Ini ngubah warna background + glow Dino-nya!</div><div class="ward-grid" id="gridWarna"></div></div>
+  <div class="card"><h2>👗 Aksesoris / Baju</h2><div class="ward-grid" id="gridAksesori"></div></div>
+  <div class="card"><h2>🏠 Warna Kandang</h2><div class="ward-grid" id="gridKandang"></div></div>
+  <button class="btn-main" onclick="randomOutfit()">🎲 Acak Outfit Dino!</button>
 </div>
 
 <p style="text-align:center;font-size:12px;color:#aaa">Dibuat dengan 💗 sama Dino</p>
 
-<!-- SHEET SETOR -->
 <div class="overlay" id="sheetSetor"><div class="sheet">
   <div style="display:flex;justify-content:space-between"><h2 id="sheetTitle">💸 Setor Pengeluaran</h2><button style="width:auto;background:none;font-size:20px" onclick="closeSetor()">✖️</button></div>
-  <p style="font-size:13px;color:#888;margin-top:-6px">Pilih kategori dulu, terus isi jumlah uangnya!</p>
   <div class="cat-grid" id="catGrid"></div>
-  <label style="font-size:13px;font-weight:700">Jumlah Uang</label>
-  <input type="number" id="nominal" placeholder="Cth: 25000">
-  <label style="font-size:13px;font-weight:700">Catatan (boleh kosong)</label>
-  <input type="text" id="catatan" placeholder="Cth: Buldak pedes">
+  <label style="font-size:13px;font-weight:700">Jumlah Uang</label><input type="number" id="nominal" placeholder="Cth: 25000">
+  <label style="font-size:13px;font-weight:700">Catatan</label><input type="text" id="catatan" placeholder="Cth: Buldak pedes">
   <button class="btn-main" id="btnKirim" onclick="kirimSetor()">✅ Setor Sekarang</button>
 </div></div>
 
-<!-- MODAL HELP / INSTRUKSI -->
 <div class="modal" id="modalHelp"><div class="modal-box">
-  <div style="font-size:60px">🦖</div>
-  <h2>Selamat Datang di DinoDompet!</h2>
-  <div style="text-align:left;font-size:14px;line-height:1.7">
-    <b>1. Set Budget:</b> Isi budget bulanan kamu di atas.<br>
-    <b>2. Setor Pengeluaran:</b> Pencet tombol hijau, pilih kategori, isi nominal.<br>
-    <b>3. Pencet Dino:</b> Dia bisa ngomong, loncat, joget!<br>
-    <b>4. Kasih Makan:</b> Pencet 🍎🍰 biar Dino kenyang & happy.<br>
-    <b>5. Cek Rekap:</b> Pencet tab Rekap Bulanan buat liat bar graph spend kamu.<br>
-    <b>6. Sisa Budget:</b> Selalu cek sisa budget biar gak kebablasan!
-  </div>
-  <button class="btn-main" style="margin-top:14px" onclick="closeHelp()">Oke, Aku Paham! 🦖</button>
+  <div style="font-size:60px">🦖</div><h2>Selamat Datang di DinoDompet!</h2>
+  <div style="text-align:left;font-size:14px;line-height:1.7"><b>1. Set Budget</b> di Home<br><b>2. Setor Pengeluaran</b> pake tombol hijau<br><b>3. Pencet Dino</b> buat ngobrol<br><b>4. Kasih Makan</b> pake 🍎🍰<br><b>5. Cek Rekap</b> buat liat bar graph<br><b>6. Buka Wardrobe 👗</b> buat ganti baju + warna Dino!</div>
+  <button class="btn-main" style="margin-top:14px" onclick="closeHelp()">Oke, Paham! 🦖</button>
   <label style="font-size:12px;color:#888;display:block;margin-top:8px"><input type="checkbox" id="dontShow" style="width:auto"> Jangan tampilin lagi</label>
 </div></div>
 
 <script>
-let data = JSON.parse(localStorage.getItem('dinoData') || '[]');
-let budget = parseInt(localStorage.getItem('dinoBudget') || '0');
-let kenyang = parseInt(localStorage.getItem('dinoKenyang') || '50');
-let happy = parseInt(localStorage.getItem('dinoHappy') || '80');
-let jenisSetor = 'keluar', kategoriPilih = 'Jajan 🍜';
-let katKeluar = ['Makan 🍚','Jajan 🍜','Transport 🛵','Belanja 🛍️','Nongkrong ☕','Lainnya ✨'];
-let katMasuk = ['Gajian 💼','Jualan 🛍️','Hadiah 🎁','Lainnya ✨'];
-if(budget) document.getElementById('budgetInput').value = budget;
+let data=JSON.parse(localStorage.getItem('dinoData')||'[]');
+let budget=parseInt(localStorage.getItem('dinoBudget')||'0');
+let kenyang=parseInt(localStorage.getItem('dinoKenyang')||'50');
+let happy=parseInt(localStorage.getItem('dinoHappy')||'80');
+let ward=JSON.parse(localStorage.getItem('dinoWard')||'{"dino":"🦖","warna":"#D6F5C8","warnaNama":"Ijo Mint","aks":"", "aksNama":"No Aksesoris","kandang":"#D6F5C8"}');
+let jenisSetor='keluar',kategoriPilih='Jajan 🍜';
+let katKeluar=['Makan 🍚','Jajan 🍜','Transport 🛵','Belanja 🛍️','Nongkrong ☕','Lainnya ✨'];
+let katMasuk=['Gajian 💼','Jualan 🛍️','Hadiah 🎁','Lainnya ✨'];
+if(budget) document.getElementById('budgetInput').value=budget;
 
-function save(){localStorage.setItem('dinoData',JSON.stringify(data));localStorage.setItem('dinoBudget',budget);localStorage.setItem('dinoKenyang',kenyang);localStorage.setItem('dinoHappy',happy);render();}
+function save(){localStorage.setItem('dinoData',JSON.stringify(data));localStorage.setItem('dinoBudget',budget);localStorage.setItem('dinoKenyang',kenyang);localStorage.setItem('dinoHappy',happy);localStorage.setItem('dinoWard',JSON.stringify(ward));render();applyWard();}
 function showPage(p){
-  document.getElementById('pageHome').style.display = p==='home'?'block':'none';
-  document.getElementById('pageRekap').style.display = p==='rekap'?'block':'none';
+  ['home','rekap','ward'].forEach(x=>{document.getElementById('page'+(x==='home'?'Home':x==='rekap'?'Rekap':'Ward')).style.display = p===x?'block':'none';});
   document.getElementById('btnHome').classList.toggle('active',p==='home');
   document.getElementById('btnRekap').classList.toggle('active',p==='rekap');
+  document.getElementById('btnWard').classList.toggle('active',p==='ward');
   render();
 }
 function showHelp(){document.getElementById('modalHelp').classList.add('show');}
-function closeHelp(){
-  if(document.getElementById('dontShow').checked) localStorage.setItem('dinoHelp','no');
-  document.getElementById('modalHelp').classList.remove('show');
-}
+function closeHelp(){if(document.getElementById('dontShow').checked) localStorage.setItem('dinoHelp','no');document.getElementById('modalHelp').classList.remove('show');}
 if(!localStorage.getItem('dinoHelp')) setTimeout(showHelp,600);
-
-function openSetor(jenis){
-  jenisSetor=jenis;
-  document.getElementById('sheetTitle').textContent = jenis==='keluar'?'💸 Setor Pengeluaran':'💰 Setor Pemasukan';
-  document.getElementById('btnKirim').textContent = jenis==='keluar'?'✅ Setor Pengeluaran':'✅ Setor Pemasukan';
-  let list = jenis==='keluar'?katKeluar:katMasuk; kategoriPilih=list[1]||list[0];
-  document.getElementById('catGrid').innerHTML = list.map(k=>`<button onclick="pilihKat(this,'${k}')">${k}</button>`).join('');
-  document.getElementById('catGrid').children[1]?.classList.add('sel');
-  document.getElementById('sheetSetor').classList.add('show');
-}
+function openSetor(j){jenisSetor=j;document.getElementById('sheetTitle').textContent=j==='keluar'?'💸 Setor Pengeluaran':'💰 Setor Pemasukan';let list=j==='keluar'?katKeluar:katMasuk; kategoriPilih=list[1]||list[0]; document.getElementById('catGrid').innerHTML=list.map(k=>`<button onclick="pilihKat(this,'${k}')">${k}</button>`).join(''); document.getElementById('catGrid').children[1]?.classList.add('sel'); document.getElementById('sheetSetor').classList.add('show');}
 function pilihKat(el,k){kategoriPilih=k;document.querySelectorAll('.cat-grid button').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
 function closeSetor(){document.getElementById('sheetSetor').classList.remove('show');}
-
 function kirimSetor(){
-  let nom=parseInt(document.getElementById('nominal').value);
-  if(!nom) return alert('Isi jumlah uangnya dulu bestie!');
-  let cat=document.getElementById('catatan').value || kategoriPilih;
-  let now=new Date();
-  data.unshift({nom,jenis:jenisSetor,kat:kategoriPilih,cat, tgl:now.toLocaleDateString('id-ID',{day:'numeric',month:'short'}), bulan:now.toLocaleDateString('id-ID',{month:'long',year:'numeric'}), monthKey: now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')});
-  document.getElementById('nominal').value='';document.getElementById('catatan').value='';
-  closeSetor();
+  let nom=parseInt(document.getElementById('nominal').value); if(!nom) return alert('Isi jumlah uangnya dulu!');
+  let cat=document.getElementById('catatan').value||kategoriPilih; let now=new Date();
+  data.unshift({nom,jenis:jenisSetor,kat:kategoriPilih,cat,tgl:now.toLocaleDateString('id-ID',{day:'numeric',month:'short'}),bulan:now.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),monthKey:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')});
+  document.getElementById('nominal').value='';document.getElementById('catatan').value=''; closeSetor();
   let chat=document.getElementById('dinoChat');
-  if(jenisSetor==='masuk'){chat.innerHTML=`YEAY! Dapat ${nom.toLocaleString('id-ID')}! Pinter banget! 💰✨`;document.getElementById('dinoEmoji').textContent='🦕';}
-  else if(nom>=100000){chat.innerHTML=`⚠️ TW! ${nom.toLocaleString('id-ID')} sekali setor?! Dino panik! 😭`;document.getElementById('dinoEmoji').textContent='😱';}
+  if(jenisSetor==='masuk'){chat.innerHTML=`YEAY! Dapat ${nom.toLocaleString('id-ID')}! Pinter! 💰✨`;}
+  else if(nom>=100000){chat.innerHTML=`⚠️ TW! ${nom.toLocaleString('id-ID')} sekali setor?! Panik! 😭`;}
   else if(nom>=50000){chat.innerHTML=`Hmm ${nom.toLocaleString('id-ID')} buat ${cat}, lumayan ya. Besok hemat dikit oke? 🥺`;}
-  else{chat.innerHTML=`Yay! Cuma ${nom.toLocaleString('id-ID')} doang! Hemat banget, Dino bangga! 💗`;}
+  else{chat.innerHTML=`Yay! Cuma ${nom.toLocaleString('id-ID')}! Hemat banget, Dino bangga! 💗`;}
   happy=Math.min(100,happy+2); save();
 }
 function setBudget(){budget=parseInt(document.getElementById('budgetInput').value)||0;save();alert('Budget Rp '+budget.toLocaleString('id-ID')+'! Dino siap jagain!');}
 function hapus(i){data.splice(i,1);save();}
-function resetSemua(){if(confirm('Hapus semua data? Dino bakal sedih...')){data=[];budget=0;document.getElementById('budgetInput').value='';save();}}
+function resetSemua(){if(confirm('Hapus semua data?')){data=[];budget=0;document.getElementById('budgetInput').value='';save();}}
 
-const reaksiDino=[
-  ['🦖','Halo bestie! Hari ini udah minum air belum? 🥤'],
-  ['🦕','Aku laper... kasih aku 🍰 dong!'],
-  ['😆','HAHAHA kamu lucu banget sih! Pencet aku lagi!'],
-  ['🤭','Eits, jangan dicolek-colek! Geli tau!'],
-  ['🕺','Asikkk! Dino mau joget dulu! 💃'],
-  ['🥺','Jangan boros-boros ya, aku khawatir...'],
-  ['😴','Zzz... Dino ngantuk, tapi tetep temenin kamu!'],
-  ['💗','Kamu tuh hebat banget udah mau nabung! Proud of you!'],
-  ['🤔','Hmm, hari ini jajan apa ya? Jangan yang mahal-mahal!'],
-  ['🦖','Dino sayang kamu! Jangan lupa nabung ya!']
-];
+const reaksiDino=[['🦖','Halo bestie! Udah minum air belum? 🥤'],['🦕','Aku laper... kasih 🍰 dong!'],['😆','HAHAHA kamu lucu banget!'],['🤭','Eits, geli tau dicolek!'],['🕺','Asik! Dino mau joget! 💃'],['🥺','Jangan boros ya, aku khawatir...'],['😴','Zzz... tetep temenin kamu!'],['💗','Kamu hebat udah mau nabung!'],['🤔','Hari ini jajan apa ya? Yang murah aja!'],['👗','Gimana outfit baru aku? Gemes kan? Cek Wardrobe!']];
 function pencetDino(){
-  let el=document.getElementById('dinoEmoji');
-  el.classList.add('jump'); setTimeout(()=>el.classList.remove('jump'),300);
+  let el=document.getElementById('dinoEmoji'); el.classList.add('jump'); setTimeout(()=>el.classList.remove('jump'),300);
   let r=reaksiDino[Math.floor(Math.random()*reaksiDino.length)];
-  el.textContent=r[0]; document.getElementById('dinoChat').innerHTML=r[1];
-  happy=Math.min(100,happy+3); save();
+  document.getElementById('dinoChat').innerHTML=r[1]; happy=Math.min(100,happy+3); save();
 }
 function kasihMakan(emoji,nama){
   kenyang=Math.min(100,kenyang+15); happy=Math.min(100,happy+10);
-  let el=document.getElementById('dinoEmoji'); el.textContent='😋';
-  el.classList.add('jump'); setTimeout(()=>{el.classList.remove('jump'); el.textContent='🦖';},600);
-  document.getElementById('dinoChat').innerHTML = kenyang>=90 ? `Kenyang banget! Makasih ${nama} ${emoji} nya! Burp! 😋💗` : `Nyam nyam! Enak banget ${nama} ${emoji} nya! Makasih bestie! 🥰`;
-  save();
+  let el=document.getElementById('dinoEmoji'); let old=el.textContent; el.textContent='😋'; el.classList.add('jump');
+  setTimeout(()=>{el.classList.remove('jump'); el.textContent=ward.dino;},600);
+  document.getElementById('dinoChat').innerHTML = kenyang>=90?`Kenyang banget! Makasih ${nama} ${emoji}! Burp! 😋💗`:`Nyam nyam! Enak banget ${nama} ${emoji}! Makasih! 🥰`; save();
+}
+
+// WARDROBE
+let listDino=[['🦖','Dino Ijo'],['🦕','Dino Leher Panjang'],['🐲','Naga Gemes'],['🐢','Kura Gemes'],['🦎','Bunglon'],['🐊','Buaya Kecil']];
+let listWarna=[['#D6F5C8','Ijo Mint'],['#FFD6E8','Pink'],['#CDE7FF','Biru'],['#E2D4FF','Ungu'],['#FFE4B8','Orange'],['#FFF9B8','Kuning']];
+let listAks=[['','No Aksesoris'],['👑','Mahkota'],['🎀','Pita'],['🕶️','Kacamata'],['🎩','Topi'],['🌸','Bunga'],['🧢','Topi Dino'],['🎧','Headphone']];
+let listKandang=[['#D6F5C8','Hijau'],['#FFD6E8','Pink'],['#CDE7FF','Biru'],['#E2D4FF','Ungu'],['#FFF3CD','Krem'],['#FFE4B8','Peach']];
+function buildWard(){
+  document.getElementById('gridDino').innerHTML=listDino.map(([e,n])=>`<div class="ward-item ${ward.dino===e?'sel':''}" onclick="setWard('dino','${e}')"><span>${e}</span><small>${n}</small></div>`).join('');
+  document.getElementById('gridWarna').innerHTML=listWarna.map(([c,n])=>`<div class="ward-item ${ward.warna===c?'sel':''}" onclick="setWard('warna','${c}')"><div class="color-dot" style="background:${c}"></div><small>${n}</small></div>`).join('');
+  document.getElementById('gridAksesori').innerHTML=listAks.map(([e,n])=>`<div class="ward-item ${ward.aks===e?'sel':''}" onclick="setWard('aks','${e}')"><span>${e||'❌'}</span><small>${n}</small></div>`).join('');
+  document.getElementById('gridKandang').innerHTML=listKandang.map(([c,n])=>`<div class="ward-item ${ward.kandang===c?'sel':''}" onclick="setWard('kandang','${c}')"><div class="color-dot" style="background:${c}"></div><small>${n}</small></div>`).join('');
+}
+function setWard(key,val){
+  ward[key]=val;
+  if(key==='warna') ward.warnaNama=listWarna.find(x=>x[0]===val)?.[1]||'';
+  if(key==='aks') ward.aksNama=listAks.find(x=>x[0]===val)?.[1]||'';
+  let namaDino=listDino.find(x=>x[0]===ward.dino)?.[1]||'Dino';
+  document.getElementById('dinoChat').innerHTML=`Yay! Outfit baru! ${namaDino} + ${ward.aksNama} + Warna ${ward.warnaNama}! Gemes banget! 👗✨`;
+  save(); buildWard();
+}
+function randomOutfit(){
+  ward.dino=listDino[Math.floor(Math.random()*listDino.length)][0];
+  ward.warna=listWarna[Math.floor(Math.random()*listWarna.length)][0];
+  ward.aks=listAks[Math.floor(Math.random()*listAks.length)][0];
+  ward.kandang=listKandang[Math.floor(Math.random()*listKandang.length)][0];
+  ward.warnaNama=listWarna.find(x=>x[0]===ward.warna)?.[1]||''; ward.aksNama=listAks.find(x=>x[0]===ward.aks)?.[1]||'';
+  document.getElementById('dinoChat').innerHTML=`WOW! Dino ganti outfit acak! Suka gak? 🎲👗`; save(); buildWard();
+}
+function applyWard(){
+  let namaDino=listDino.find(x=>x[0]===ward.dino)?.[1]||'Dino';
+  document.getElementById('dinoEmoji').textContent=ward.dino;
+  document.getElementById('dinoAksesori').textContent=ward.aks;
+  document.getElementById('dinoBox').style.background=ward.kandang;
+  document.getElementById('dinoBox').style.boxShadow=`0 0 0 3px ${ward.warna} inset`;
+  document.getElementById('wardDino').textContent=ward.dino;
+  document.getElementById('wardAksesori').textContent=ward.aks;
+  document.getElementById('wardPreview').style.background=ward.kandang;
+  document.getElementById('wardNama').textContent=`${ward.dino} ${namaDino} - ${ward.aksNama} - Warna ${ward.warnaNama}`;
+  buildWard();
 }
 
 function render(){
@@ -227,30 +231,27 @@ function render(){
   document.getElementById('budgetBar').style.background=persen>=100?'#FF3B30':persen>=80?'#FF9F0A':'#FF8A7A';
   document.getElementById('budgetUsed').textContent=persen+'%';
   document.getElementById('budgetText').textContent=budget?'Rp '+keluar.toLocaleString('id-ID')+' / Rp '+budget.toLocaleString('id-ID'):'Belum di-set';
-  let sisaB = budget? budget-keluar : 0;
+  let sisaB=budget?budget-keluar:0;
   document.getElementById('sisaBudget').textContent=budget?'Rp '+sisaB.toLocaleString('id-ID'):'Set budget dulu!';
   document.getElementById('sisaBudget').style.color=sisaB<0?'#FF3B30':'#2E9E4F';
-  document.getElementById('sisaBudgetNote').textContent = budget ? (sisaB<0?' - BONCOS! 😭': sisaB<budget*0.2?' - Tinggal dikit!': ' - Masih aman! ✅') : '';
+  document.getElementById('sisaBudgetNote').textContent=budget?(sisaB<0?' - BONCOS! 😭':sisaB<budget*0.2?' - Tinggal dikit!':' - Masih aman! ✅'):'';
   let tw=document.getElementById('twBox');
-  if(budget&&persen>=100) tw.innerHTML='🚨 <b>TW: BUDGET HABIS!</b> Dino nangis, jangan jajan dulu ya 😭';
-  else if(budget&&persen>=80) tw.innerHTML='⚠️ <b>TW: Udah 80%!</b> Tinggal dikit lagi, tahan ya!';
-  else if(budget&&persen>0) tw.innerHTML='✅ Aman! Dino masih happy!';
+  if(budget&&persen>=100) tw.innerHTML='🚨 <b>TW: BUDGET HABIS!</b> Jangan jajan dulu ya 😭';
+  else if(budget&&persen>=80) tw.innerHTML='⚠️ <b>TW: Udah 80%!</b> Tahan ya!';
+  else if(budget&&persen>0) tw.innerHTML='✅ Aman! Dino happy!';
   else tw.innerHTML='';
   document.getElementById('empty').style.display=data.length?'none':'block';
   document.getElementById('list').innerHTML=data.slice(0,10).map((d,i)=>`<div class="item"><div><b style="color:${d.jenis==='masuk'?'#2E9E4F':'#FF6B6B'}">${d.jenis==='masuk'?'+':'-'} Rp ${d.nom.toLocaleString('id-ID')}</b><small>${d.tgl||''} • ${d.cat}</small></div><div><span class="tag">${d.kat}</span><button style="width:auto;background:none;padding:4px;font-size:16px" onclick="hapus(${i})">🗑️</button></div></div>`).join('');
-  // REKAP BULANAN
   let byBulan={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{let k=d.monthKey||'2026-01'; let label=d.bulan||k; if(!byBulan[k]) byBulan[k]={label,total:0}; byBulan[k].total+=d.nom;});
-  let entries=Object.entries(byBulan).sort();
-  let maxVal=Math.max(...entries.map(e=>e[1].total),1);
-  document.getElementById('barGraph').innerHTML = entries.length? entries.map(([k,v])=>`<div class="mini-col"><div class="mini-fill" style="height:${Math.max(12, v.total/maxVal*110)}px;width:34px"></div><span>${v.label.split(' ')[0]}<br><b>Rp ${(v.total/1000).toFixed(0)}k</b></span></div>`).join('') : '<p style="color:#aaa;font-size:13px">Belum ada data, yuk setor dulu!</p>';
-  document.getElementById('rekapBulan').innerHTML = entries.map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #FFE0B3"><span>${v.label}</span><b>Rp ${v.total.toLocaleString('id-ID')}</b></div>`).join('') || 'Belum ada pengeluaran';
+  let entries=Object.entries(byBulan).sort(); let maxVal=Math.max(...entries.map(e=>e[1].total),1);
+  document.getElementById('barGraph').innerHTML=entries.length?entries.map(([k,v])=>`<div class="mini-col"><div class="mini-fill" style="height:${Math.max(12,v.total/maxVal*110)}px;width:34px"></div><span>${v.label.split(' ')[0]}<br><b>Rp ${(v.total/1000).toFixed(0)}k</b></span></div>`).join(''):'<p style="color:#aaa;font-size:13px">Belum ada data!</p>';
+  document.getElementById('rekapBulan').innerHTML=entries.map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #FFE0B3"><span>${v.label}</span><b>Rp ${v.total.toLocaleString('id-ID')}</b></div>`).join('')||'Belum ada pengeluaran';
   let byKat={}; data.filter(d=>d.jenis==='keluar').forEach(d=>{byKat[d.kat]=(byKat[d.kat]||0)+d.nom;});
-  document.getElementById('rekapKategori').innerHTML = Object.entries(byKat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${k}</span><b>Rp ${v.toLocaleString('id-ID')}</b></div>`).join('') || 'Belum ada data';
-  let totalKeluarAll=keluar;
+  document.getElementById('rekapKategori').innerHTML=Object.entries(byKat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${k}</span><b>Rp ${v.toLocaleString('id-ID')}</b></div>`).join('')||'Belum ada data';
   let topKat=Object.entries(byKat).sort((a,b)=>b[1]-a[1])[0];
-  document.getElementById('insight').innerHTML = topKat ? `Bulan ini kamu paling boros di <b>${topKat[0]}</b> sebesar <b>Rp ${topKat[1].toLocaleString('id-ID')}</b>! 😭<br><br>Total spend: <b>Rp ${totalKeluarAll.toLocaleString('id-ID')}</b><br>${budget?`Sisa budget: <b>Rp ${sisaB.toLocaleString('id-ID')}</b>`:''}<br><br>Dino bilang: ${persen>=80?'Udah ngeri nih, rem dulu! 🛑':'Masih aman kok, lanjutin! 💗'}` : 'Belum ada data buat dianalisa, yuk setor pengeluaran dulu!';
+  document.getElementById('insight').innerHTML=topKat?`Paling boros di <b>${topKat[0]}</b> sebesar <b>Rp ${topKat[1].toLocaleString('id-ID')}</b>!<br>Total spend: <b>Rp ${keluar.toLocaleString('id-ID')}</b><br>${budget?`Sisa budget: <b>Rp ${sisaB.toLocaleString('id-ID')}</b>`:''}`:'Belum ada data, yuk setor dulu!';
 }
-render();
+applyWard(); render();
 </script>
 </body>
 </html>
