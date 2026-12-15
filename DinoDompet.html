@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DinoDompet — Teman kecil atur uang</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap');
+:root{--ink:#354638;--green:#6f9e68;--deep:#47734e;--mint:#e6f0dc;--paper:#fffdf4;--yellow:#f5df91;--pink:#f4d9d2;--line:#d9d2bd}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background-color:#f5f0df;background-image:radial-gradient(#d9d1b9 0.7px,transparent .7px);background-size:14px 14px}
+button,input,select{font:inherit} button{cursor:pointer}
+.shell{max-width:1050px;margin:auto;padding:24px 20px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.logo{font-family:"Patrick Hand",cursive;font-size:34px;font-weight:bold;letter-spacing:.3px}.logo span{color:var(--green)}
+.tag{font-size:12px;background:var(--mint);border:2px dashed var(--green);padding:7px 12px;border-radius:18px;font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.btn{border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:10px 15px;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.nav button.active,.btn.primary{background:var(--green);color:white}.nav button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:22px;position:relative}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;margin-bottom:22px}
+h1,h2,h3,p{margin-top:0}h1{font-family:"Patrick Hand",cursive;font-size:clamp(35px,5vw,55px);line-height:1.02;margin-bottom:10px}
+h2{font-family:"Patrick Hand",cursive;font-size:30px;margin-bottom:12px}
+.sub{color:#657462;line-height:1.6}.dino-wrap{display:flex;align-items:center;justify-content:center;min-height:220px;background:#edf3e4;border:2px dashed #83a47b;border-radius:20px;position:relative;overflow:hidden}
+.dino{font-size:118px;filter:drop-shadow(3px 4px 0 #b5c9a6);cursor:pointer;user-select:none;transition:transform .2s;animation:bob 3s ease-in-out infinite}
+.dino:hover{transform:rotate(-7deg) scale(1.06)}@keyframes bob{50%{translate:0 -7px}}
+.bubble{position:absolute;top:12px;right:12px;max-width:180px;background:white;border:2px solid var(--ink);border-radius:16px;padding:9px 12px;font-family:"Patrick Hand",cursive;font-size:18px;box-shadow:2px 2px 0 var(--ink)}
+.bubble:after{content:"";position:absolute;bottom:-9px;left:25px;width:14px;height:14px;background:white;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hint{font-size:12px;color:#778071;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}.stat{background:#fff8df;border:2px dashed #b7a56e;border-radius:17px;padding:14px}.stat:nth-child(2){background:#eaf2e4;border-color:#91ae83}.stat:nth-child(3){background:#f8e8e2;border-color:#c89d91}.stat small{display:block;font-weight:800;color:#667260}.stat strong{font-size:clamp(17px,3vw,24px);display:block;margin-top:5px}
+.section{display:none}.section.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{font-weight:900;display:block;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:2px solid #b9b49f;border-radius:12px;background:#fffef9;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--green)}
+.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:42px;height:42px;border:2px solid var(--ink);border-radius:12px;background:var(--yellow);font-size:22px;font-weight:900}.stepper input{text-align:center;font-weight:900;font-size:18px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cat{border:2px solid #c8c1ab;border-radius:13px;padding:10px 5px;background:#fffef9;text-align:center;font-weight:800;font-size:13px}.cat b{display:block;font-size:25px;margin-bottom:3px}.cat.selected{border:2px solid var(--deep);background:var(--mint);box-shadow:2px 2px 0 var(--deep)}
+.full{grid-column:1/-1}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:var(--mint);font-weight:800;display:none}
+.list{display:grid;gap:9px;margin-top:14px}.tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1.5px dashed var(--line);border-radius:13px;background:#fffefa}.tx small{display:block;color:#7c806f}.amount{font-weight:900;white-space:nowrap}.empty{text-align:center;padding:25px;color:#818675}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.barrow{margin:13px 0}.barlabel{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.track{height:13px;background:#ece8d9;border-radius:20px;overflow:hidden;margin-top:5px}.fill{height:100%;background:var(--green);border-radius:20px}
+footer{text-align:center;font-family:"Patrick Hand",cursive;font-size:18px;color:#78836f;margin-top:28px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.dino-wrap{min-height:190px}.stats{grid-template-columns:1fr}.form-grid,.report-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(3,1fr)}header{align-items:flex-start;flex-direction:column}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="logo">🦕 Dino<span>Dompet</span></div><div class="tag">✎ catat sedikit, jadi lebih bijak!</div>
+<nav class="nav"><button class="active" data-tab="home">Beranda</button><button data-tab="add">＋ Setor pengeluaran</button><button data-tab="report">Rekap bulanan</button></nav></header>
+
+<section id="home" class="section active">
+<div class="hero">
+<div class="panel">
+<h1>Halo, teman Dino! 🌿</h1>
+<p class="sub">Yuk, kenali ke mana uangmu pergi. Catat pengeluaranmu satu per satu, supaya akhir bulan nggak bikin penasaran!</p>
+<div class="action-row"><button class="btn primary" onclick="showTab('add')">＋ Setor Pengeluaran</button><button class="btn" onclick="showTab('report')">Lihat Rekap ↗</button></div>
+<p class="hint">Psst... coba klik Dino di sebelah kanan!</p>
+</div>
+<div class="dino-wrap"><div class="bubble" id="bubble">Haloooo! Aku Dino! 👋</div><div class="dino" id="dino" role="button" aria-label="Klik Dino">🦖</div></div>
+</div>
+<div class="stats">
+<div class="stat"><small>💸 Pengeluaran bulan ini</small><strong id="monthTotal">Rp0</strong></div>
+<div class="stat"><small>🧾 Jumlah transaksi</small><strong id="monthCount">0 transaksi</strong></div>
+<div class="stat"><small>🍀 Rata-rata per transaksi</small><strong id="average">Rp0</strong></div>
+</div>
+<div class="panel" style="margin-bottom:18px;background:#fff8df;border-style:dashed">
+<h2>Pesan kecil dari Dino 🌱</h2>
+<p id="motivation" style="font-family:'Patrick Hand',cursive;font-size:23px;margin:0">Menabung bukan soal seberapa banyak, tapi seberapa konsisten kamu memulainya. 💚</p>
+</div>
+<div class="panel"><h2>Catatan terbaru ✏️</h2><div id="recent" class="list"><div class="empty">Belum ada catatan. Yuk, mulai setor pengeluaran!</div></div></div>
+</section>
+
+<section id="add" class="section">
+<div class="panel">
+<h2>Setor pengeluaranmu! 📝</h2><p class="sub">Isi nominal, pilih kategori, lalu simpan. Dino bakal bantu mengingatkanmu.</p>
+<div class="form-grid">
+<div class="field"><label>Berapa uang yang kamu keluarkan?</label><div class="stepper"><button type="button" id="minus">−</button><input id="amount" type="number" min="0" step="500" value="5000"><button type="button" id="plus">+</button></div><small class="hint">Gunakan tombol + dan − untuk mengubah nominal Rp500.</small></div>
+<div class="field"><label>Tanggal</label><input id="date" type="date"></div>
+<div class="field full"><label>Kategori pengeluaran</label><div class="categories" id="categories">
+<button class="cat selected" data-cat="Makanan"><b>🍜</b>Makanan</button><button class="cat" data-cat="Baju"><b>👕</b>Baju</button><button class="cat" data-cat="Jajan"><b>🍡</b>Jajan</button><button class="cat" data-cat="Mainan"><b>🧸</b>Mainan</button><button class="cat" data-cat="Lainnya"><b>📦</b>Lainnya</button>
+</div></div>
+<div class="field full"><label>Catatan (opsional)</label><input id="note" maxlength="55" placeholder="Contoh: beli roti setelah pulang sekolah"></div>
+<div class="full"><button class="btn primary" id="save" style="width:100%">Simpan pengeluaran ✓</button><div class="feedback" id="feedback"></div></div>
+</div></div>
+</section>
+
+<section id="report" class="section">
+<div class="panel"><h2>Rekap bulanan 📊</h2><p class="sub">Lihat ringkasan pengeluaranmu untuk bulan yang dipilih.</p>
+<div class="field" style="max-width:250px;margin-bottom:18px"><label>Pilih bulan</label><input id="monthPicker" type="month"></div>
+<div class="stats">
+<div class="stat"><small>💸 Total pengeluaran</small><strong id="reportTotal">Rp0</strong></div>
+<div class="stat"><small>🧾 Total transaksi</small><strong id="reportCount">0</strong></div>
+<div class="stat"><small>🏆 Paling banyak</small><strong id="topCategory">—</strong></div>
+</div>
+<div class="report-grid"><div><h3>Pengeluaran per kategori</h3><div id="bars"></div></div><div><h3>Riwayat bulan ini</h3><div id="history" class="list"><div class="empty">Belum ada transaksi.</div></div></div></div>
+</div>
+</section>
+<footer>Dibuat dengan coretan pensil dan semangat menabung ♡</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+let transactions=JSON.parse(localStorage.getItem('dinodompet_transactions')||'[]');
+let category='Makanan';
+const today=new Date();
+$('date').value=today.toISOString().slice(0,10);
+$('monthPicker').value=today.toISOString().slice(0,7);
+function monthKey(date){return date.slice(0,7)}
+function selectedMonth(){return $('monthPicker').value||today.toISOString().slice(0,7)}
+function monthTx(key){return transactions.filter(t=>monthKey(t.date)===key)}
+function saveData(){localStorage.setItem('dinodompet_transactions',JSON.stringify(transactions))}
+function showTab(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='report')renderReport();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('selected',x===b))}));
+$('minus').onclick=()=>$('amount').value=Math.max(0,(+$('amount').value||0)-500);
+$('plus').onclick=()=>$('amount').value=(+$('amount').value||0)+500;
+$('save').onclick=()=>{
+ const amount=Math.round(+$('amount').value),date=$('date').value;
+ if(!amount||amount<1||!date){$('feedback').style.display='block';$('feedback').textContent='Isi nominal dan tanggal dulu, ya!';return}
+ transactions.push({id:Date.now(),amount,date,category,note:$('note').value.trim()});saveData();
+ const month=monthTx(monthKey(date)),total=month.reduce((s,t)=>s+t.amount,0);
+ let msg=total<100000?'Wah, catatanmu masih terjaga! Semangat terus! 🌱':total<300000?'Kamu sudah rajin mencatat. Yuk, tetap bijak memilih! 🍀':'Pengeluaranmu mulai menumpuk. Coba cek lagi prioritasmu, ya! 💚';
+ $('feedback').style.display='block';$('feedback').textContent='Tersimpan! '+msg;
+ const pepTalks=[
+ 'Sedikit demi sedikit, tabunganmu tumbuh. Kamu pasti bisa! 🌱',
+ 'Nggak harus langsung banyak. Yang penting konsisten menabung! 💚',
+ 'Setiap keputusan bijak hari ini adalah hadiah untuk dirimu di masa depan. ✨',
+ 'Kamu sudah selangkah lebih dekat dengan tujuanmu. Semangat! 🌼',
+ 'Ingat, uang yang dijaga hari ini bisa membantu impianmu nanti. 🦖'
+ ];
+ $('motivation').textContent=pepTalks[Math.floor(Math.random()*pepTalks.length)];
+ $('bubble').textContent=total<100000?'Yeay, kamu hebat! Terus semangat! 🌿':'Kita atur uang bareng-bareng, ya! 💚';
+ $('note').value='';render();showTab('home');};
+$('monthPicker').addEventListener('change',renderReport);
+$('dino').onclick=()=>{const messages=['Haloooo! Aku Dino! 👋','Jangan lupa catat pengeluaranmu, ya! ✏️','Sedikit demi sedikit, lama-lama jadi terbiasa! 🌱','Kamu hebat sudah belajar mengatur uang! 💚'];$('bubble').textContent=messages[Math.floor(Math.random()*messages.length)];$('dino').style.transform='rotate(-12deg) scale(1.08)';setTimeout(()=>$('dino').style.transform='',350)};
+function itemHTML(t){const icons={Makanan:'🍜',Baju:'👕',Jajan:'🍡',Mainan:'🧸',Lainnya:'📦'};return `<div class="tx"><div><strong>${icons[t.category]||'📦'} ${t.category}</strong><small>${new Date(t.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}${t.note?' · '+escapeHTML(t.note):''}</small></div><span class="amount">− ${money(t.amount)}</span></div>`}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const key=today.toISOString().slice(0,7),arr=monthTx(key),total=arr.reduce((s,t)=>s+t.amount,0);$('monthTotal').textContent=money(total);$('monthCount').textContent=arr.length+' transaksi';$('average').textContent=money(arr.length?Math.round(total/arr.length):0);const recent=[...transactions].sort((a,b)=>b.id-a.id).slice(0,5);$('recent').innerHTML=recent.length?recent.map(itemHTML).join(''):'<div class="empty">Belum ada catatan. Yuk, mulai setor pengeluaran!</div>';renderReport()}
+function renderReport(){const key=selectedMonth(),arr=monthTx(key),total=arr.reduce((s,t)=>s+t.amount,0),sums={Makanan:0,Baju:0,Jajan:0,Mainan:0,Lainnya:0};arr.forEach(t=>sums[t.category]=(sums[t.category]||0)+t.amount);$('reportTotal').textContent=money(total);$('reportCount').textContent=arr.length+' transaksi';const top=Object.entries(sums).sort((a,b)=>b[1]-a[1])[0];$('topCategory').textContent=total?top[0]:'—';$('bars').innerHTML=Object.entries(sums).map(([name,val])=>`<div class="barrow"><div class="barlabel"><span>${name}</span><span>${money(val)}</span></div><div class="track"><div class="fill" style="width:${total?val/total*100:0}%"></div></div></div>`).join('');const hist=[...arr].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('history').innerHTML=hist.length?hist.map(itemHTML).join(''):'<div class="empty">Belum ada transaksi di bulan ini.</div>'}
+render();
+</script>
+</body>
+</html>
